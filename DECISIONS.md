@@ -47,3 +47,16 @@ Choices made along the way, with the reason for each.
   the result look better than it is.
 - **In the miss test, double triggers are counted apart,** so they can't cover up a miss.
 - **The miss test starts on eighths.** 100 strokes at 180 bpm is playable that way. It can be changed.
+
+## Sharing
+
+- **Share links leave out the exercise name,** because someone could type a person's name there.
+- **Shared reps have a checksum.** A link that got cut off shows an error instead of wrong numbers. It doesn't
+  prove a link is real, since anyone could make one.
+- **The report shows a habit first.** If there isn't one, it shows what came up in the most reps.
+
+## Offline
+
+- **The offline code is one short file written by hand,** so there's no extra package to keep updated.
+- **An update shows up on the second visit.** The first visit after an update still opens the old copy while
+  the new one downloads.
