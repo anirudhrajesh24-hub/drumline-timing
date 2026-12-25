@@ -6,7 +6,7 @@ import { SETTINGS as S } from '../../settings.ts'
 import { alike, compare, repGaps, type Comparison } from '../../stats/compare.ts'
 import { CompareChart } from '../CompareChart.tsx'
 import { dateName, oneDecimal, plural, setupName } from '../names.ts'
-import { go } from '../route.ts'
+import { go, useQuery } from '../route.ts'
 import { Strip } from '../Strip.tsx'
 
 const headline = (c: Comparison) =>
@@ -26,7 +26,7 @@ const detail = (c: Comparison) => {
 
 export function Compare() {
   const { sessions } = useApp().saved
-  const linked = new URLSearchParams(window.location.hash.split('?')[1]).get('with')
+  const linked = useQuery('with')
   const pairs = sessions.filter((s) => alike(s, sessions).length > 1)
   const [picked, setPicked] = useState<[string | null, string | null]>([null, linked])
 
