@@ -44,3 +44,6 @@ None yet. The sensors have not been built, and nothing here has been tested on a
 ## License
 
 [MIT](LICENSE)
+
+The Barlow and Barlow Condensed fonts use the SIL Open Font License. The full text is in
+[public/font-licenses.txt](public/font-licenses.txt).
