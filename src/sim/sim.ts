@@ -1,3 +1,5 @@
+import type { Hit } from '../serial/protocol.ts'
+
 /** Small seeded random generator (mulberry32), so every test repeats exactly. */
 export function seeded(seed: number): () => number {
   let s = seed | 0
@@ -7,4 +9,40 @@ export function seeded(seed: number): () => number {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
+}
+
+export interface SimOptions {
+  pads: number
+  notes: number
+  bpm: number
+  notesPerBeat: number
+  sdMs: number // messiness of each player
+  seed: number
+}
+export const DEFAULTS: SimOptions = {
+  pads: 5,
+  notes: 32,
+  bpm: 120,
+  notesPerBeat: 4,
+  sdMs: 3,
+  seed: 1,
+}
+export const PRESETS: Record<'clean', Partial<SimOptions>> = {
+  clean: {},
+}
+
+export function simulate(options: Partial<SimOptions> = {}): Hit[] {
+  const o = { ...DEFAULTS, ...options }
+  const rand = seeded(o.seed)
+  const normal = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand())
+  const spacing = 60000 / o.bpm / o.notesPerBeat
+  const hits: Hit[] = []
+  for (let n = 0; n < o.notes; n++) {
+    for (let p = 0; p < o.pads; p++) {
+      const wobble = normal() * o.sdMs
+      const peak = 300 + Math.floor(rand() * 400)
+      hits.push({ pad: p + 1, timeMs: 1000 + n * spacing + wobble, peak })
+    }
+  }
+  return hits.sort((a, b) => a.timeMs - b.timeMs)
 }
