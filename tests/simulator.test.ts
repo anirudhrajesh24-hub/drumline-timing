@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PRESETS, simulate } from '../src/sim/sim.ts'
+import { PRESETS, simulate, toLine } from '../src/sim/sim.ts'
 
 describe('simulator', () => {
   it('plays every pad on every note, in time order', () => {
@@ -30,5 +30,8 @@ describe('simulator', () => {
   it('drops about the right share of hits', () => {
     expect(simulate({ notes: 1000, missChance: 0.03 }).length / 5000).toBeCloseTo(0.97, 1)
     expect(simulate(PRESETS.missed).length).toBeLessThan(160)
+  })
+  it('writes a line the way the Arduino does', () => {
+    expect(toLine({ pad: 4, timeMs: 18234.512, peak: 611 })).toBe('4,18234512,611')
   })
 })

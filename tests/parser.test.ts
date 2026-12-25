@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createParser } from '../src/serial/protocol.ts'
+import { simulate, toLine } from '../src/sim/sim.ts'
 
 describe('serial', () => {
   it('reads a good line', () => {
@@ -25,5 +26,10 @@ describe('serial', () => {
     expect(p.badLines).toBe(2)
     expect(got[4]!.timeMs - got[1]!.timeMs).toBeCloseTo(1, 6)
     expect(got[5]!.timeMs - got[1]!.timeMs).toBeCloseTo(0.596, 6) // arrived out of order
+  })
+  it('round trips the simulator', () => {
+    const p = createParser()
+    const hits = simulate()
+    hits.forEach((h) => expect(p.parse(toLine(h))!.timeMs).toBeCloseTo(h.timeMs, 2))
   })
 })

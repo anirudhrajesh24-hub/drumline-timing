@@ -59,3 +59,6 @@ export function simulate(options: Partial<SimOptions> = {}): Hit[] {
   }
   return hits.sort((a, b) => a.timeMs - b.timeMs)
 }
+
+/** The exact text the Arduino would send. */
+export const toLine = (h: Hit) => `${h.pad},${Math.round(h.timeMs * 1000) % 2 ** 32},${h.peak}`
