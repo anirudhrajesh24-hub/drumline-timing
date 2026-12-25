@@ -17,6 +17,7 @@ export interface SimOptions {
   bpm: number
   notesPerBeat: number
   sdMs: number // messiness of each player
+  offsets: number[] // steady early (-) or late (+) per pad, in ms
   seed: number
 }
 export const DEFAULTS: SimOptions = {
@@ -25,10 +26,12 @@ export const DEFAULTS: SimOptions = {
   bpm: 120,
   notesPerBeat: 4,
   sdMs: 3,
+  offsets: [],
   seed: 1,
 }
-export const PRESETS: Record<'clean', Partial<SimOptions>> = {
+export const PRESETS: Record<'clean' | 'pad4Early', Partial<SimOptions>> = {
   clean: {},
+  pad4Early: { offsets: [0, 0, 0, -18, 0] },
 }
 
 export function simulate(options: Partial<SimOptions> = {}): Hit[] {
@@ -41,7 +44,7 @@ export function simulate(options: Partial<SimOptions> = {}): Hit[] {
     for (let p = 0; p < o.pads; p++) {
       const wobble = normal() * o.sdMs
       const peak = 300 + Math.floor(rand() * 400)
-      hits.push({ pad: p + 1, timeMs: 1000 + n * spacing + wobble, peak })
+      hits.push({ pad: p + 1, timeMs: 1000 + n * spacing + (o.offsets[p] ?? 0) + wobble, peak })
     }
   }
   return hits.sort((a, b) => a.timeMs - b.timeMs)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { simulate } from '../src/sim/sim.ts'
+import { PRESETS, simulate } from '../src/sim/sim.ts'
 
 describe('simulator', () => {
   it('plays every pad on every note, in time order', () => {
@@ -10,5 +10,15 @@ describe('simulator', () => {
   it('puts notes at the right spacing', () => {
     const one = simulate({ pads: 1, sdMs: 0, bpm: 100, notesPerBeat: 2 })
     expect(one[1]!.timeMs - one[0]!.timeMs).toBeCloseTo(300, 6)
+  })
+  const averageTime = (pad: number, o = {}) => {
+    const t = simulate({ notes: 400, ...o })
+      .filter((h) => h.pad === pad)
+      .map((h) => h.timeMs)
+    return t.reduce((a, b) => a + b, 0) / t.length
+  }
+  it('moves one pad by its offset', () => {
+    expect(averageTime(4, PRESETS.pad4Early) - averageTime(4)).toBeCloseTo(-18, 6)
+    expect(averageTime(2, PRESETS.pad4Early) - averageTime(2)).toBeCloseTo(0, 6)
   })
 })
