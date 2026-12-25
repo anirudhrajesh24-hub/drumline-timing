@@ -10,6 +10,7 @@ interface State {
   index: number // which rep is showing
   setup: Setup // what the next rep will be
   sim: SimControls
+  source: 'simulator' | 'arduino'
   startNow: boolean // set by "Run it again", so Record starts by itself
   saved: Everything // what's in this browser's storage
   problem: string | null // a storage problem, shown on every screen until it clears
@@ -21,6 +22,7 @@ let state: State = {
   index: 0,
   setup: first.setup,
   sim: CONTROLS.pad4Early, // matches the sample, so running it again carries on the same story
+  source: 'simulator',
   startNow: false,
   saved: { sessions: [], checks: [] },
   problem: null,
