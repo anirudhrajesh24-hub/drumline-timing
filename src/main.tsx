@@ -10,6 +10,10 @@ import { applyLook } from './ui/look.ts'
 
 applyLook()
 void loadLibrary()
+// Only the built site works offline. In dev it would hide your latest changes.
+if (import.meta.env.PROD && 'serviceWorker' in navigator)
+  void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {})
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
