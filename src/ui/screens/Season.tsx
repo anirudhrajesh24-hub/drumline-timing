@@ -9,7 +9,7 @@ import { FileButton } from '../FileButton.tsx'
 import { dateName, oneDecimal, setupName } from '../names.ts'
 import { go } from '../route.ts'
 import { SeasonChart } from '../SeasonChart.tsx'
-import { SimTag, Strip } from '../Strip.tsx'
+import { SimTag, Title } from '../Strip.tsx'
 
 export function Season() {
   const { sessions } = useApp().saved
@@ -30,8 +30,10 @@ export function Season() {
 
   return (
     <main>
-      <Strip simulated={shown[0]?.simulated ?? false}>Saved on this laptop only</Strip>
-      <h1 className="page-title">Season</h1>
+      <Title simulated={shown[0]?.simulated ?? false}>
+        <h1>Season</h1>
+      </Title>
+      <p className="lead">Sessions are saved on this laptop only, so back them up once in a while.</p>
       {waiting >= REMIND_AFTER && (
         <p className="warn">
           {waiting} sessions aren’t backed up. Browser data can get erased, so back them up now.

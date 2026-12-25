@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { PHOTO, WHY } from '../../my-line.ts'
 import { SETTINGS as S } from '../../settings.ts'
 import { HubDrawing } from '../HubDrawing.tsx'
-import { Strip } from '../Strip.tsx'
+import { Title } from '../Strip.tsx'
 
 const Term = ({ name, children }: { name: string; children: ReactNode }) => (
   <div className="term">
@@ -14,9 +14,10 @@ const Term = ({ name, children }: { name: string; children: ReactNode }) => (
 export function HowItWorks() {
   return (
     <main>
-      <Strip simulated={false}>Every number, in plain words</Strip>
-      <h1 className="page-title">How it works</h1>
-      <section className="sheet stack">
+      <Title simulated={false}>
+        <h1>How it works</h1>
+      </Title>
+      <section className="stack essay">
         <div className="with-drawing">
           <p className="lead">
             A sensor sits under each pad. They all run to one Arduino, so every hit gets its time from the

@@ -7,7 +7,7 @@ import { FileButton } from '../FileButton.tsx'
 import { HubDrawing } from '../HubDrawing.tsx'
 import { PadLine } from '../PadLine.tsx'
 import { go } from '../route.ts'
-import { Strip } from '../Strip.tsx'
+import { Title } from '../Strip.tsx'
 
 const STATUS = {
   off: 'Not connected',
@@ -32,8 +32,9 @@ export function Connect() {
   }
   return (
     <main>
-      <Strip simulated={source === 'simulator'}>Where the hits come from</Strip>
-      <h1 className="page-title">Connect</h1>
+      <Title simulated={source === 'simulator'}>
+        <h1>Connect</h1>
+      </Title>
       <section className="sheet stack">
         <div className="way-in with-drawing">
           <div className="way-in">

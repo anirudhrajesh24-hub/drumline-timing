@@ -5,7 +5,7 @@ import { repGaps } from '../../stats/compare.ts'
 import { mainFinding } from '../../stats/main-finding.ts'
 import { median } from '../../stats/stats.ts'
 import { dateName, oneDecimal, plural } from '../names.ts'
-import { SimTag, Strip } from '../Strip.tsx'
+import { SimTag } from '../Strip.tsx'
 
 /** One page for the instructor's binder. */
 export function Report() {
@@ -22,7 +22,6 @@ export function Report() {
   return (
     <main>
       <div className="screen-only">
-        <Strip simulated={simulated}>One page for your instructor</Strip>
         <p className="controls bar-below">
           <button className="primary" onClick={() => window.print()}>
             Print it
@@ -30,7 +29,7 @@ export function Report() {
           <a href="#/results">Back to Results</a>
         </p>
       </div>
-      <article className="sheet report">
+      <article className="report">
         <header>
           <h1>Rehearsal report</h1>
           <p>

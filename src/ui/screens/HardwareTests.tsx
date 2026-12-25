@@ -11,7 +11,7 @@ import type { SavedCheck } from '../../store/store.ts'
 import { Histogram } from '../Histogram.tsx'
 import { dateName, plural } from '../names.ts'
 import { PadLine } from '../PadLine.tsx'
-import { SimTag, Strip } from '../Strip.tsx'
+import { SimTag, Title } from '../Strip.tsx'
 import { TakeButton } from '../TakeButton.tsx'
 import { useTake } from '../useTake.ts'
 
@@ -27,14 +27,12 @@ export function HardwareTests() {
   const { Test } = TESTS.find((t) => t.id === open)!
   return (
     <main>
-      <Strip simulated={source === 'simulator'}>
-        {source === 'simulator'
-          ? 'No Arduino connected. These would only be practice runs.'
-          : 'Reading the Arduino'}
-      </Strip>
-      <h1 className="page-title">Hardware tests</h1>
+      <Title simulated={source === 'simulator'}>
+        <h1>Hardware tests</h1>
+      </Title>
       <p className="lead">
-        Do these before trusting any numbers. Every run is saved, including the ones that fail.
+        Do these before trusting any numbers. Every run is saved, including the ones that fail.{' '}
+        {source === 'simulator' && 'No Arduino is connected, so for now these are only practice runs.'}
       </p>
       <fieldset className="choices bar-below">
         <legend>Test</legend>

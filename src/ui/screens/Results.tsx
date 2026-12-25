@@ -6,7 +6,7 @@ import { sayFinding } from '../../stats/say.ts'
 import { RepView } from '../RepView.tsx'
 import { go } from '../route.ts'
 import { ShareButton } from '../ShareButton.tsx'
-import { Strip } from '../Strip.tsx'
+import { Title } from '../Strip.tsx'
 import { Tally } from '../Tally.tsx'
 
 export function Results() {
@@ -25,9 +25,11 @@ export function Results() {
 
   return (
     <main>
-      <Strip simulated={session.simulated}>
-        {setup.exercise} at {setup.bpm}
-      </Strip>
+      <Title simulated={session.simulated}>
+        <p>
+          {setup.exercise} at {setup.bpm}
+        </p>
+      </Title>
       <RepPicker session={session} index={index} />
       <RepView session={session} index={index}>
         <div className="fix-it">

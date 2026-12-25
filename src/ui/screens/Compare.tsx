@@ -7,7 +7,7 @@ import { alike, compare, repGaps, type Comparison } from '../../stats/compare.ts
 import { CompareChart } from '../CompareChart.tsx'
 import { dateName, oneDecimal, plural, setupName } from '../names.ts'
 import { go, useQuery } from '../route.ts'
-import { Strip } from '../Strip.tsx'
+import { Title } from '../Strip.tsx'
 
 const headline = (c: Comparison) =>
   ({
@@ -38,8 +38,9 @@ export function Compare() {
   if (!after || !before)
     return (
       <main>
-        <Strip simulated={false}>Two sessions, side by side</Strip>
-        <h1 className="page-title">Compare</h1>
+        <Title simulated={false}>
+          <h1>Compare</h1>
+        </Title>
         <section className="sheet empty">
           <h2>Nothing to compare yet</h2>
           <p>Save two sessions of the same exercise, at the same tempo, with the same number of pads.</p>
@@ -55,8 +56,10 @@ export function Compare() {
   const short = [before, after].some((s) => repGaps(s).length < S.minReps)
   return (
     <main>
-      <Strip simulated={after.simulated}>{setupName(after).replace(' (simulated)', '')}</Strip>
-      <h1 className="page-title">{result ? headline(result) : 'These reps can’t be measured.'}</h1>
+      <Title simulated={after.simulated}>
+        <p>{setupName(after).replace(' (simulated)', '')}</p>
+      </Title>
+      <h1>{result ? headline(result) : 'These reps can’t be measured.'}</h1>
       {result && (
         <p className="lead">
           {detail(result)}

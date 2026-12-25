@@ -12,7 +12,7 @@ import { dateName } from '../names.ts'
 import { PadLine } from '../PadLine.tsx'
 import { Scatter } from '../Scatter.tsx'
 import { SetupForm } from '../SetupForm.tsx'
-import { SimTag, Strip } from '../Strip.tsx'
+import { SimTag, Title } from '../Strip.tsx'
 import { TakeButton } from '../TakeButton.tsx'
 import { usePlayer } from '../usePlayer.ts'
 import { useTake } from '../useTake.ts'
@@ -48,8 +48,9 @@ export function EarTest() {
   }
   return (
     <main>
-      <Strip simulated={source === 'simulator'}>Does the number match what an instructor hears?</Strip>
-      <h1 className="page-title">Ear test</h1>
+      <Title simulated={source === 'simulator'}>
+        <h1>Ear test</h1>
+      </Title>
       <section className="sheet stack">
         <p className="lead">
           Your instructor listens to {EAR_REPS} reps and scores each one from 1 ({WORDS.messy}) to 10 (
@@ -126,10 +127,12 @@ function Listen({ run, onStop }: { run: Run; onStop: () => void }) {
   }
   return (
     <main>
-      <Strip simulated={run.simulated}>
-        {setup.exercise} at {setup.bpm}
-      </Strip>
-      <h1 className="page-title">
+      <Title simulated={run.simulated}>
+        <p>
+          {setup.exercise} at {setup.bpm}
+        </p>
+      </Title>
+      <h1>
         Rep {reps.length + 1} of {EAR_REPS}
       </h1>
       {wrongSource && (
@@ -185,12 +188,12 @@ function Answer({ run, onBack }: { run: Run; onBack: () => void }) {
   const result = earResult(gaps, scores)
   return (
     <main>
-      <Strip simulated={run.simulated}>
-        {setup.exercise} at {setup.bpm}
-      </Strip>
-      <h1 className="page-title">
-        {result?.sentence ?? 'There’s nothing to compare. Every score or every gap was the same.'}
-      </h1>
+      <Title simulated={run.simulated}>
+        <p>
+          {setup.exercise} at {setup.bpm}
+        </p>
+      </Title>
+      <h1>{result?.sentence ?? 'There’s nothing to compare. Every score or every gap was the same.'}</h1>
       {result && (
         <p className="lead">
           Correlation {result.correlation.toFixed(2)}, 95% interval {result.ci.low.toFixed(2)} to{' '}

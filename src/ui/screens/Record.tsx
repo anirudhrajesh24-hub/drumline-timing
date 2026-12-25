@@ -8,7 +8,7 @@ import { PadLine } from '../PadLine.tsx'
 import { go } from '../route.ts'
 import { SetupForm } from '../SetupForm.tsx'
 import { SimPanel } from '../SimPanel.tsx'
-import { Strip } from '../Strip.tsx'
+import { Title } from '../Strip.tsx'
 import { TakeButton } from '../TakeButton.tsx'
 import { useTake } from '../useTake.ts'
 
@@ -37,8 +37,9 @@ export function Record() {
 
   return (
     <main>
-      <Strip simulated={take.simulated}>{take.recording ? 'Recording' : 'Ready'}</Strip>
-      <h1 className="page-title">Record a rep</h1>
+      <Title simulated={take.simulated}>
+        <h1>Record a rep</h1>
+      </Title>
       <SetupForm
         setup={setup}
         disabled={take.recording}
