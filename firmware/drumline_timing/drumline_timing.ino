@@ -1,5 +1,9 @@
 // Drumline timing hub for an Arduino Uno R3 (ATmega328P, 16 MHz).
 // Sends one line per hit: pad,time_in_microseconds,peak
+// Commands from the website, each ending in a newline:
+//   T60    set the trigger threshold for all pads (20 to 1000)
+//   T3:80  set the threshold for pad 3 only
+//   R      report the measured scan rate
 
 const uint8_t PADS = 5;                    // 2, 5 or 6
 const uint16_t PEAK_US = 3000;             // look for the peak this long
@@ -14,6 +18,9 @@ Pad pads[PADS];
 Hit queue[QUEUE];
 uint8_t head = 0, tail = 0;
 uint16_t dropped = 0;
+uint32_t scans = 0, rateFrom = 0;
+char command[12];
+uint8_t commandLength = 0;
 
 uint16_t convertOnce() {
   ADCSRA |= _BV(ADSC);
@@ -36,6 +43,7 @@ void setup() {
   ADCSRA = _BV(ADEN) | _BV(ADPS2) | _BV(ADPS0);
   Serial.print(F("# ready pads="));
   Serial.println(PADS);
+  rateFrom = micros();
 }
 
 void scanPad(uint8_t i) {
@@ -68,7 +76,30 @@ void sendOne() {
   tail = (tail + 1) & (QUEUE - 1);
 }
 
+void runCommand() {
+  command[commandLength] = 0;
+  if (command[0] == 'R') {
+    uint32_t elapsed = micros() - rateFrom;
+    Serial.print(F("# scan_us=")); Serial.print(scans ? elapsed / scans : 0);
+    Serial.print(F(" dropped=")); Serial.println(dropped);
+    scans = 0; rateFrom = micros();
+  } else if (command[0] == 'T') {
+    char *colon = strchr(command, ':');
+    uint16_t value = constrain(atoi(colon ? colon + 1 : command + 1), 20, 1000);
+    int only = colon ? atoi(command + 1) : 0;
+    for (uint8_t i = 0; i < PADS; i++) if (!only || only == i + 1) pads[i].threshold = value;
+    Serial.print(F("# threshold=")); Serial.println(value);
+  }
+  commandLength = 0;
+}
+
 void loop() {
   for (uint8_t i = 0; i < PADS; i++) scanPad(i);
+  scans++;
   sendOne();
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == '\n') runCommand();
+    else if (c != '\r' && commandLength < sizeof(command) - 1) command[commandLength++] = c;
+  }
 }
