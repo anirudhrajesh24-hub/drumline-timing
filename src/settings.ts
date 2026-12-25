@@ -2,6 +2,7 @@
 export const SETTINGS = {
   nameGapMs: 5, // a pad or a spread must be at least this far off to be reported
   lateRatio: 1.5, // the end must be this many times wider than the start
+  missingLimit: 0.1, // above this share of missed hits, check the sensors first
   blockNotes: 4, // bootstrap block length, in notes
   resamples: 1000,
   seed: 2027,

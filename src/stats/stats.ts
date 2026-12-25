@@ -1,4 +1,4 @@
-import type { Note } from '../notes/group.ts'
+import type { Grouped, Note } from '../notes/group.ts'
 import { seeded } from '../sim/sim.ts'
 import { SETTINGS as S } from '../settings.ts'
 
@@ -100,4 +100,18 @@ export function lateSpread(gaps: number[]) {
   const Z = median(last)
   const ci = interval(diff, 0.95)
   return { start: A, end: Z, ci, found: Z - A >= S.nameGapMs && Z >= S.lateRatio * A && ci.low > 0 }
+}
+
+export type Finding = { kind: 'empty' | 'missing'; text: string }
+
+export function analyzeRep(g: Grouped) {
+  const { notes } = g
+  const pads = notes[0]?.times.length ?? 0
+  const gaps = notes.map(noteGap).filter((x) => x !== null)
+  const expected = notes.length * pads
+  let finding: Finding | null = null
+  if (gaps.length < 8) finding = { kind: 'empty', text: 'Not enough notes yet. Record a longer rep.' }
+  else if (g.missed / expected > S.missingLimit)
+    finding = { kind: 'missing', text: 'Too many missed hits. Check the sensors first.' }
+  return { sectionGap: gaps.length ? median(gaps) : null, gaps, finding }
 }
