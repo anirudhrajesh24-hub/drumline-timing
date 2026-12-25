@@ -1,15 +1,18 @@
-import { useState } from 'react'
+import type { ComponentType } from 'react'
 import { SITE_NAME } from '../my-line.ts'
-import { sampleSession } from '../sample.ts'
-import { Results } from './screens/Results.tsx'
 import { useRoute } from './route.ts'
+import { Record } from './screens/Record.tsx'
+import { Results } from './screens/Results.tsx'
 
-const SCREENS = [{ path: 'results', name: 'Results' }]
+const SCREENS: { path: string; name: string; Screen: ComponentType }[] = [
+  { path: 'record', name: 'Record', Screen: Record },
+  { path: 'results', name: 'Results', Screen: Results },
+]
 
 export function App() {
-  const route = useRoute() || 'results'
-  const [session] = useState(sampleSession)
-  const { exercise, bpm } = session.setup
+  const route = useRoute()
+  // An unknown address opens Results, because that's where a first visit should land.
+  const current = SCREENS.find((s) => s.path === route) ?? SCREENS.find((s) => s.path === 'results')!
   return (
     <>
       <header className="top">
@@ -18,19 +21,13 @@ export function App() {
         </a>
         <nav aria-label="Screens">
           {SCREENS.map((s) => (
-            <a key={s.path} href={`#/${s.path}`} aria-current={route === s.path ? 'page' : undefined}>
+            <a key={s.path} href={`#/${s.path}`} aria-current={s === current ? 'page' : undefined}>
               {s.name}
             </a>
           ))}
         </nav>
       </header>
-      <div className="now">
-        <p>
-          {exercise} at {bpm}
-        </p>
-        {session.simulated && <p className="simulated">Simulated</p>}
-      </div>
-      <Results session={session} index={0} />
+      <current.Screen />
     </>
   )
 }
