@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PRESETS } from '../src/sim/sim.ts'
-import { blockBootstrap, mean, padResults, variance } from '../src/stats/stats.ts'
+import { blockBootstrap, lateSpread, mean, padResults, variance } from '../src/stats/stats.ts'
 import { rep } from './helpers.ts'
 
 describe('block bootstrap', () => {
@@ -34,5 +34,12 @@ describe('block bootstrap', () => {
   })
   it('stays quiet about a pad with under 8 notes', () => {
     expect(padResults(rep({ notes: 7 }).notes)).toEqual([])
+  })
+  it('sees a rep spread out at the end', () => {
+    const wobble = (i: number) => (i * 7) % 3
+    const gaps = Array.from({ length: 32 }, (_, i) => (i < 24 ? 8 : 25) + wobble(i))
+    expect(lateSpread(gaps)).toMatchObject({ start: 9, end: 26, found: true })
+    expect(lateSpread(gaps.slice(0, 20))!.found).toBe(false)
+    expect(lateSpread(gaps.slice(0, 15))).toBeNull()
   })
 })

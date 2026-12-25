@@ -85,3 +85,19 @@ export function padResults(notes: Note[]): PadResult[] {
   }
   return out
 }
+
+/** Does the end of the rep spread out compared with the first half? */
+export function lateSpread(gaps: number[]) {
+  if (gaps.length < 16) return null
+  const first = gaps.slice(0, gaps.length >> 1)
+  const last = gaps.slice(-(gaps.length >> 2))
+  const a = blockBootstrap(first, median)
+  const z = blockBootstrap(last, median)
+  // Same seed gives matching orders, so shuffle one side before subtracting.
+  const rand = seeded(S.seed + 1)
+  const diff = z.map((v) => v - a[Math.floor(rand() * a.length)]!).sort((x, y) => x - y)
+  const A = median(first)
+  const Z = median(last)
+  const ci = interval(diff, 0.95)
+  return { start: A, end: Z, ci, found: Z - A >= S.nameGapMs && Z >= S.lateRatio * A && ci.low > 0 }
+}

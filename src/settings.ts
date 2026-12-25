@@ -1,5 +1,7 @@
-/** Every cutoff lives here. */
+/** Every cutoff lives here. The 5 ms and 1.5x values are starting choices, not proven facts. */
 export const SETTINGS = {
+  nameGapMs: 5, // a pad or a spread must be at least this far off to be reported
+  lateRatio: 1.5, // the end must be this many times wider than the start
   blockNotes: 4, // bootstrap block length, in notes
   resamples: 1000,
   seed: 2027,
