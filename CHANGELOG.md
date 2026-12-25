@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- New look: white page, black ink, one red, ordinary buttons
+- The exercise is written out under the gap chart
+- Pads, wiring picture and icon redrawn
+
 ## 0.1.0 - 2026-12-25
 
 The first full version of the site. It works with the simulator. It has not been tested with real pads.
