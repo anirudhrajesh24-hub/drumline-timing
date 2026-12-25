@@ -146,3 +146,25 @@ export function isHabit(averages: number[]): boolean {
     (last.every((x) => x <= -S.nameGapMs) || last.every((x) => x >= S.nameGapMs))
   )
 }
+
+const T95 = [
+  12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.16, 2.145, 2.131,
+  2.12, 2.11, 2.101, 2.093, 2.086, 2.08, 2.074, 2.069, 2.064, 2.06, 2.056, 2.052, 2.048, 2.045, 2.042,
+]
+/** Two-sided 95% t value. Past 30 degrees of freedom a simple approximation is good to 0.002. */
+export const tCritical = (df: number) =>
+  df < 1 ? NaN : df <= 30 ? T95[Math.floor(df) - 1]! : 1.96 + 2.4 / df
+
+/** How far the section gap must drop to beat normal rep-to-rep variation. sessions: section gaps per session. */
+export function smallestRealChange(sessions: number[][], repsCompared: number) {
+  const used = sessions.filter((s) => s.length >= 2)
+  const df = used.reduce((n, s) => n + s.length - 1, 0)
+  if (df < 1) return null
+  const pooled = Math.sqrt(used.reduce((sum, s) => sum + variance(s) * (s.length - 1), 0) / df)
+  return {
+    change: tCritical(df) * pooled * Math.sqrt(2 / repsCompared),
+    sd: pooled,
+    df,
+    early: df < S.minFirmDf,
+  }
+}

@@ -8,4 +8,5 @@ export const SETTINGS = {
   resamples: 1000,
   seed: 2027,
   fastNoteMs: 94, // warn below this spacing, because grouping gets less reliable
+  minFirmDf: 10, // fewer degrees of freedom than this is an "early estimate"
 } as const
