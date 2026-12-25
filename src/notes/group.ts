@@ -1,0 +1,30 @@
+import type { Hit } from '../serial/protocol.ts'
+
+/** One written note. times[i] is pad i+1 in ms, or null if that pad missed it. */
+export interface Note {
+  times: (number | null)[]
+}
+export interface Grouped {
+  notes: Note[]
+}
+
+/** Expected time between notes, in ms. */
+export const noteSpacing = (bpm: number, notesPerBeat: number) => 60000 / bpm / notesPerBeat
+
+export function groupHits(hits: Hit[], pads: number, spacing: number): Grouped {
+  const sorted = [...hits].sort((a, b) => a.timeMs - b.timeMs)
+  const groups: { first: number; last: number; times: (number | null)[] }[] = []
+  for (const h of sorted) {
+    if (h.pad < 1 || h.pad > pads) continue
+    let g = groups.at(-1)
+    if (!g || h.timeMs - g.last > 0.4 * spacing || h.timeMs - g.first > 0.8 * spacing) {
+      g = { first: h.timeMs, last: h.timeMs, times: Array<number | null>(pads).fill(null) }
+      groups.push(g)
+    }
+    g.last = h.timeMs
+    if (g.times[h.pad - 1] === null) g.times[h.pad - 1] = h.timeMs
+  }
+  return {
+    notes: groups.map((g) => ({ times: g.times })),
+  }
+}
