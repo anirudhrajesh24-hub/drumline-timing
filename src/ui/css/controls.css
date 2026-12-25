@@ -1,0 +1,72 @@
+/* Buttons and choices */
+button,
+.button {
+  font: 700 1.2rem/1.2 var(--title);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  padding: 11px 20px;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover,
+.button:hover {
+  background: var(--ink);
+  color: var(--floor);
+}
+button.primary {
+  background: var(--ink);
+  color: var(--floor);
+  min-width: 9.5em;
+}
+button.primary:hover {
+  background: var(--sheet);
+  color: var(--ink);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.choices legend {
+  float: left;
+  margin-right: 12px;
+  font-weight: 700;
+}
+.choices label {
+  position: relative;
+  cursor: pointer;
+}
+.choices input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choices span {
+  display: block;
+  padding: 9px 15px;
+  border: 3px solid var(--ink);
+  margin-right: -3px;
+  font: 700 1.1rem/1.2 var(--title);
+  background: var(--sheet);
+}
+.choices input:checked + span {
+  background: var(--ink);
+  color: var(--floor);
+}
+.choices input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

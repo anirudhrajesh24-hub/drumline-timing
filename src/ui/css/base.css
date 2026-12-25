@@ -1,0 +1,46 @@
+/* Sizes are large on purpose: this gets read from six feet away in a band room. */
+:root {
+  --faint: color-mix(in srgb, var(--soft) 30%, transparent); /* gridlines, in both modes */
+  --title: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font:
+    500 clamp(17px, 0.5vw + 14px, 22px) / 1.4 'Barlow',
+    sans-serif;
+  color: var(--ink);
+  background: var(--floor) var(--boards-tile);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+#root {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 2.5vw, 44px) 60px;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--title);
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

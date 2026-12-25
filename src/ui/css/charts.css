@@ -1,0 +1,151 @@
+/* Charts */
+.sheet {
+  background: var(--sheet);
+  padding: clamp(14px, 2vw, 30px);
+}
+.two-up {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 28px clamp(24px, 3.5vw, 56px);
+}
+.two-up > .numbers {
+  grid-column: 1 / -1;
+}
+.chart h2 {
+  font-size: 1.6rem;
+}
+.readout {
+  min-height: 1.5em;
+  color: var(--soft);
+}
+.key {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+.chart svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.chart text {
+  fill: var(--soft);
+  font-size: 15px;
+}
+.chart .row-name,
+.chart .row-value,
+.chart .note-label {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+.grid {
+  stroke: var(--faint);
+}
+.zero {
+  stroke: var(--soft);
+  stroke-width: 1.5;
+}
+.middle {
+  stroke: var(--soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+.bar {
+  cursor: pointer;
+  outline: none;
+}
+.bar path {
+  fill: var(--mark);
+}
+.bar.loud path {
+  fill: var(--accent);
+}
+.bar .slot {
+  fill: transparent;
+}
+.bar.active .slot {
+  fill: var(--faint);
+}
+.bar:focus-visible .slot {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.bar .miss {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: none;
+}
+.pad-row circle {
+  fill: var(--mark);
+  opacity: 0.5;
+}
+.pad-row .interval {
+  stroke: var(--mark);
+  stroke-width: 4;
+}
+.pad-row .halo {
+  stroke: var(--sheet);
+  stroke-width: 8;
+}
+.pad-row.loud circle {
+  fill: var(--accent);
+}
+.pad-row.loud .interval {
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+
+.numbers summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 6px 0;
+}
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: right;
+  padding: 7px 22px 7px 0;
+  border-bottom: 1px solid var(--faint);
+}
+th:first-child {
+  text-align: left;
+}
+
+@media (max-width: 860px) {
+  .headline,
+  .two-up {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .top {
+    border-bottom-width: 4px;
+  }
+  .top nav {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pad-line .struck,
+  .pad-line .spark {
+    transition: opacity 0.12s;
+  }
+  /* On is instant and only the fade out is eased, so the light never lags the stick. */
+  .pad-line .lit .struck,
+  .pad-line .lit .spark {
+    transition: none;
+  }
+}
+@media (min-width: 1100px) {
+  .floor {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 40px;
+  }
+  .floor .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
