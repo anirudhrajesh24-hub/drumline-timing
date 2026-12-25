@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { blockBootstrap, mean, variance } from '../src/stats/stats.ts'
+import { PRESETS } from '../src/sim/sim.ts'
+import { blockBootstrap, mean, padResults, variance } from '../src/stats/stats.ts'
+import { rep } from './helpers.ts'
 
 describe('block bootstrap', () => {
   const steps = Array.from({ length: 40 }, (_, i) => i)
@@ -18,5 +20,19 @@ describe('block bootstrap', () => {
     const alternating = steps.map((i) => (i % 2 ? 10 : 0))
     const streaky = steps.map((i) => (Math.floor(i / 10) % 2 ? 10 : 0))
     expect(spread(streaky)).toBeGreaterThan(2 * spread(alternating))
+  })
+  it('gives each pad an average inside its interval', () => {
+    const pads = padResults(rep({ ...PRESETS.pad4Early }).notes)
+    expect(pads.map((p) => p.pad)).toEqual([1, 2, 3, 4, 5])
+    expect(pads[3]!.average).toBeLessThan(-15)
+    for (const p of pads) {
+      expect(p.ci99.low).toBeLessThanOrEqual(p.ci95.low)
+      expect(p.ci95.low).toBeLessThan(p.average)
+      expect(p.ci95.high).toBeGreaterThan(p.average)
+      expect(p.ci99.high).toBeGreaterThanOrEqual(p.ci95.high)
+    }
+  })
+  it('stays quiet about a pad with under 8 notes', () => {
+    expect(padResults(rep({ notes: 7 }).notes)).toEqual([])
   })
 })

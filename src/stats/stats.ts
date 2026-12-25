@@ -2,6 +2,18 @@ import type { Note } from '../notes/group.ts'
 import { seeded } from '../sim/sim.ts'
 import { SETTINGS as S } from '../settings.ts'
 
+export interface Interval {
+  low: number
+  high: number
+}
+export interface PadResult {
+  pad: number
+  average: number
+  steadiness: number | null
+  ci95: Interval
+  ci99: Interval
+}
+
 export const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length
 export function median(a: number[]): number {
   const s = [...a].sort((x, y) => x - y)
@@ -13,6 +25,12 @@ export function variance(a: number[]): number {
   const m = mean(a)
   return a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)
 }
+function quantile(sorted: number[], q: number): number {
+  const i = q * (sorted.length - 1)
+  const lo = Math.floor(i)
+  return sorted[lo]! + (i - lo) * (sorted[Math.ceil(i)]! - sorted[lo]!)
+}
+
 /** First to last player on one note. Needs 2 pads. */
 export function noteGap(note: Note): number | null {
   const t = note.times.filter((x) => x !== null)
@@ -44,4 +62,26 @@ export function blockBootstrap<T>(data: T[], stat: (d: T[]) => number): number[]
     out.push(stat(pick))
   }
   return out.sort((a, b) => a - b)
+}
+const interval = (sorted: number[], level: number): Interval => ({
+  low: quantile(sorted, (1 - level) / 2),
+  high: quantile(sorted, (1 + level) / 2),
+})
+
+export function padResults(notes: Note[]): PadResult[] {
+  const rows = notes.map(noteOffsets)
+  const out: PadResult[] = []
+  for (let p = 0; p < (notes[0]?.times.length ?? 0); p++) {
+    const x = rows.map((r) => r[p] ?? null).filter((v) => v !== null)
+    if (x.length < 8) continue // too few notes to say anything about this pad
+    const boot = blockBootstrap(x, mean)
+    out.push({
+      pad: p + 1,
+      average: mean(x),
+      steadiness: Math.sqrt(variance(x)),
+      ci95: interval(boot, 0.95),
+      ci99: interval(boot, 0.99),
+    })
+  }
+  return out
 }
