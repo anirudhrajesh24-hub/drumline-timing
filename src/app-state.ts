@@ -3,6 +3,7 @@ import { sampleSession } from './sample.ts'
 import type { Hit } from './serial/protocol.ts'
 import { addRep, type Session, type Setup } from './session.ts'
 import { CONTROLS, type SimControls } from './sim/controls.ts'
+import type { Everything } from './store/store.ts'
 
 interface State {
   session: Session // the reps on the Results screen
@@ -10,6 +11,8 @@ interface State {
   setup: Setup // what the next rep will be
   sim: SimControls
   startNow: boolean // set by "Run it again", so Record starts by itself
+  saved: Everything // what's in this browser's storage
+  problem: string | null // a storage problem, shown on every screen until it clears
 }
 
 const first = sampleSession()
@@ -19,6 +22,8 @@ let state: State = {
   setup: first.setup,
   sim: CONTROLS.pad4Early, // matches the sample, so running it again carries on the same story
   startNow: false,
+  saved: { sessions: [], checks: [] },
+  problem: null,
 }
 const listeners = new Set<() => void>()
 
