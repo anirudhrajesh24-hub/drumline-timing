@@ -21,4 +21,10 @@ describe('simulator', () => {
     expect(averageTime(4, PRESETS.pad4Early) - averageTime(4)).toBeCloseTo(-18, 6)
     expect(averageTime(2, PRESETS.pad4Early) - averageTime(2)).toBeCloseTo(0, 6)
   })
+  it('gets messier only after the fade starts', () => {
+    const [plain, fading] = [simulate(), simulate(PRESETS.fallsApart)]
+    const early = (h: { timeMs: number }) => h.timeMs < 1000 + 20 * 125
+    expect(fading.filter(early)).toEqual(plain.filter(early))
+    expect(fading.filter((h) => !early(h))).not.toEqual(plain.filter((h) => !early(h)))
+  })
 })
