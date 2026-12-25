@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { sampleSession } from '../src/sample.ts'
-import { addRep, setupKey } from '../src/session.ts'
+import { addRep, changeBeat, setupKey } from '../src/session.ts'
 import { simulate } from '../src/sim/sim.ts'
 
 describe('adding a rep', () => {
@@ -20,5 +20,18 @@ describe('adding a rep', () => {
     const real = addRep(sample, sample.setup, false, hits)
     expect(real).toMatchObject({ simulated: false, reps: { length: 1 } })
     expect(setupKey(real)).not.toBe(setupKey(sample))
+  })
+})
+
+describe('changing the notes per beat', () => {
+  const setup = { exercise: 'Sixteenths', bpm: 100, notesPerBeat: 4, pads: 5 }
+  it('renames a plain rhythm, there and back', () => {
+    const triplets = changeBeat(setup, 3)
+    expect(triplets).toEqual({ ...setup, exercise: 'Triplets', notesPerBeat: 3 })
+    expect(changeBeat(triplets, 4)).toEqual(setup)
+  })
+  it('keeps a name someone typed', () => {
+    const typed = { ...setup, exercise: 'Warmup 2' }
+    expect(changeBeat(typed, 3)).toEqual({ ...typed, notesPerBeat: 3 })
   })
 })

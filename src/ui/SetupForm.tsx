@@ -1,5 +1,5 @@
 import { EXERCISES } from '../my-line.ts'
-import { BEAT_NAMES, type Setup } from '../session.ts'
+import { BEAT_NAMES, changeBeat, type Setup } from '../session.ts'
 import { isFast } from '../stats/read-rep.ts'
 import { NumberField } from './NumberField.tsx'
 
@@ -58,7 +58,7 @@ export function SetupForm({ setup, onChange, disabled, lockPads }: Props) {
         <select
           disabled={disabled}
           value={setup.notesPerBeat}
-          onChange={(e) => onChange({ ...setup, notesPerBeat: Number(e.target.value) })}
+          onChange={(e) => onChange(changeBeat(setup, Number(e.target.value)))}
         >
           {Object.entries(BEAT_NAMES).map(([n, name]) => (
             <option key={n} value={n}>

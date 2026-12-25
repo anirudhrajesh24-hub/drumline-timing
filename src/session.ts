@@ -15,6 +15,12 @@ export const BEAT_NAMES: Record<number, string> = {
   6: 'Sextuplets',
 }
 
+/** A rep named after its rhythm gets renamed with it. A name someone made up is theirs, so it stays. */
+export function changeBeat(setup: Setup, notesPerBeat: number): Setup {
+  const plain = Object.values(BEAT_NAMES).includes(setup.exercise)
+  return { ...setup, notesPerBeat, exercise: (plain && BEAT_NAMES[notesPerBeat]) || setup.exercise }
+}
+
 export interface Rep {
   id: string
   recordedAt: string // ISO date

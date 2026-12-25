@@ -37,3 +37,16 @@ test('a bar can be reached, moved along, played from the keyboard', async ({ pag
   await page.keyboard.press('Enter')
   await expect(page.locator('.pad-line .lit').first()).toBeAttached()
 })
+
+test('a triplet rep is called triplets, not sixteenths', async ({ page }) => {
+  await page.goto('/#/record')
+  await page.getByLabel('Notes per beat').selectOption('3')
+  await expect(page.getByLabel('Exercise name')).toHaveValue('Triplets')
+  await page.getByLabel('Tempo').fill('240')
+  await page.getByRole('button', { name: 'Start' }).click()
+  await expect(page).toHaveURL(/results/)
+  await expect(page.getByText('Triplets at 240')).toBeVisible()
+  await page.goto('/#/record')
+  await page.getByLabel('Notes per beat').selectOption('2')
+  await expect(page.getByRole('combobox', { name: 'Exercise' })).toHaveValue('Eighths')
+})
