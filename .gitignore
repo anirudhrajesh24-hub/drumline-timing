@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Private planning notes
+CLAUDE.md
+.claude/
+
+# Real practice data stays on the laptop that recorded it
+*.season.json
+*.season.json.gz
+recordings/
