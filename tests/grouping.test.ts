@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { simulate } from '../src/sim/sim.ts'
 import { groupHits, noteSpacing } from '../src/notes/group.ts'
+import { rep } from './helpers.ts'
 
 describe('grouping', () => {
   it('works out the note spacing', () => {
@@ -16,5 +18,15 @@ describe('grouping', () => {
       { pad: 1, timeMs: 125, peak: 300 },
     ]
     expect(groupHits(hits, 2, 125).notes).toEqual([{ times: [0, 3] }, { times: [125, null] }])
+  })
+  it('finds 32 clean notes', () => {
+    const g = rep({})
+    expect([g.notes.length, g.missed, g.extras]).toEqual([32, 0, 0])
+  })
+  it('counts misses and extras', () => {
+    const h = simulate({ notes: 4 }).filter((x) => !(x.pad === 2 && x.timeMs < 1050))
+    h.push({ pad: 1, timeMs: 1010, peak: 90 })
+    const g = groupHits(h, 5, 125)
+    expect([g.notes.length, g.missed, g.extras]).toEqual([4, 1, 1])
   })
 })

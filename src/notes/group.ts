@@ -6,6 +6,8 @@ export interface Note {
 }
 export interface Grouped {
   notes: Note[]
+  missed: number
+  extras: number
 }
 
 /** Expected time between notes, in ms. */
@@ -13,18 +15,21 @@ export const noteSpacing = (bpm: number, notesPerBeat: number) => 60000 / bpm / 
 
 export function groupHits(hits: Hit[], pads: number, spacing: number): Grouped {
   const sorted = [...hits].sort((a, b) => a.timeMs - b.timeMs)
-  const groups: { first: number; last: number; times: (number | null)[] }[] = []
+  const groups: { first: number; last: number; times: (number | null)[]; extras: number }[] = []
   for (const h of sorted) {
     if (h.pad < 1 || h.pad > pads) continue
     let g = groups.at(-1)
     if (!g || h.timeMs - g.last > 0.4 * spacing || h.timeMs - g.first > 0.8 * spacing) {
-      g = { first: h.timeMs, last: h.timeMs, times: Array<number | null>(pads).fill(null) }
+      g = { first: h.timeMs, last: h.timeMs, times: Array<number | null>(pads).fill(null), extras: 0 }
       groups.push(g)
     }
     g.last = h.timeMs
     if (g.times[h.pad - 1] === null) g.times[h.pad - 1] = h.timeMs
+    else g.extras++
   }
   return {
     notes: groups.map((g) => ({ times: g.times })),
+    missed: groups.reduce((n, g) => n + g.times.filter((t) => t === null).length, 0),
+    extras: groups.reduce((n, g) => n + g.extras, 0),
   }
 }
