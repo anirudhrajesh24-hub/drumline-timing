@@ -123,7 +123,7 @@ export function GapChart({ result, notesPerBeat, onPlay }: Props) {
             perBeat={notesPerBeat}
             left={PAD.left}
             slot={slot}
-            top={y(0) + 12}
+            top={y(0) + 16}
           />
           <line className="middle" x1={PAD.left} x2={width - PAD.right} y1={y(middle)} y2={y(middle)} />
           {lateFrom < Infinity && (
