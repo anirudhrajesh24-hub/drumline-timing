@@ -8,9 +8,10 @@ interface Props {
   setup: Setup
   onChange: (setup: Setup) => void
   disabled: boolean
+  lockPads?: boolean // the Arduino knows how many pads it has
 }
 
-export function SetupForm({ setup, onChange, disabled }: Props) {
+export function SetupForm({ setup, onChange, disabled, lockPads }: Props) {
   const known = EXERCISES.find((e) => e.name === setup.exercise)
   const pick = (name: string) => {
     const e = EXERCISES.find((x) => x.name === name)
@@ -69,7 +70,7 @@ export function SetupForm({ setup, onChange, disabled }: Props) {
       <label className="field">
         <span>Pads</span>
         <select
-          disabled={disabled}
+          disabled={disabled || lockPads}
           value={setup.pads}
           onChange={(e) => onChange({ ...setup, pads: Number(e.target.value) })}
         >
