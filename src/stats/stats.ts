@@ -1,3 +1,5 @@
+import type { Note } from '../notes/group.ts'
+
 export const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length
 export function median(a: number[]): number {
   const s = [...a].sort((x, y) => x - y)
@@ -8,4 +10,9 @@ export function median(a: number[]): number {
 export function variance(a: number[]): number {
   const m = mean(a)
   return a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)
+}
+/** First to last player on one note. Needs 2 pads. */
+export function noteGap(note: Note): number | null {
+  const t = note.times.filter((x) => x !== null)
+  return t.length < 2 ? null : Math.max(...t) - Math.min(...t)
 }
