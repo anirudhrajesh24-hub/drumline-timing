@@ -60,3 +60,17 @@ Choices made along the way, with the reason for each.
 - **The offline code is one short file written by hand,** so there's no extra package to keep updated.
 - **An update shows up on the second visit.** The first visit after an update still opens the old copy while
   the new one downloads.
+
+## Look
+
+- **White page, black ink, one red.** The first version had a wood floor, cream panels, thick outlines and
+  poster-size headings. It looked like a template, and the styling was louder than the numbers.
+- **The style comes from sites people made by hand,** mostly snarescience.com, musictheory.net, ciechanow.ski and
+  lowtechmagazine.com. What they share: normal-size text, thin lines, plain links and ordinary buttons. Nothing was
+  copied from them.
+- **Ordinary form controls.** Real radio buttons and drop-downs already look right on every computer, and nobody
+  has to learn them.
+- **The exercise is written out under the gap chart.** Drummers count beats, not note numbers. It assumes the rep
+  starts on a beat.
+- **Atkinson Hyperlegible for all text.** The Braille Institute made it so letters are hard to mix up, which helps
+  from across a band room. That's why the zeros have a slash.
