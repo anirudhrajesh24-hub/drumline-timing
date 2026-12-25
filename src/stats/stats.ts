@@ -16,3 +16,11 @@ export function noteGap(note: Note): number | null {
   const t = note.times.filter((x) => x !== null)
   return t.length < 2 ? null : Math.max(...t) - Math.min(...t)
 }
+
+/** Each pad against the median of the OTHER pads, so a pad cannot hide its own error. */
+export function noteOffsets(note: Note): (number | null)[] {
+  return note.times.map((t, i) => {
+    const others = note.times.filter((x, j) => x !== null && j !== i) as number[]
+    return t === null || others.length < 2 ? null : t - median(others)
+  })
+}
