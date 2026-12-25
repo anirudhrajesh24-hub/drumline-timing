@@ -1,26 +1,22 @@
-/* Charts */
 .sheet {
-  background: var(--page);
-  padding: clamp(14px, 2vw, 30px);
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
 }
 .two-up {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 28px clamp(24px, 3.5vw, 56px);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 22px 44px;
 }
 .two-up > .numbers {
   grid-column: 1 / -1;
 }
-.chart h2 {
-  font-size: 1.6rem;
-}
-.readout {
-  min-height: 1.5em;
-  color: var(--soft);
-}
+.readout,
 .key {
   font-size: 0.9rem;
   color: var(--soft);
+}
+.readout {
+  min-height: 1.5em;
 }
 .chart svg {
   display: block;
@@ -29,36 +25,33 @@
 }
 .chart text {
   fill: var(--soft);
-  font-size: 15px;
+  font-size: 14px;
 }
 .chart .row-name,
 .chart .row-value,
 .chart .note-label {
   fill: var(--ink);
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 15px;
 }
 .grid {
   stroke: var(--line);
 }
-.zero {
-  stroke: var(--soft);
-  stroke-width: 1.5;
-}
+.zero,
 .middle {
   stroke: var(--soft);
-  stroke-width: 1.5;
-  stroke-dasharray: 6 4;
+}
+.middle {
+  stroke-dasharray: 5 4;
   pointer-events: none;
 }
 .bar {
   cursor: pointer;
   outline: none;
 }
-.bar path {
+.bar rect.gap {
   fill: var(--mark);
 }
-.bar.loud path {
+.bar.loud rect.gap {
   fill: var(--accent);
 }
 .bar .slot {
@@ -66,6 +59,7 @@
 }
 .bar.active .slot {
   fill: var(--line);
+  fill-opacity: 0.6;
 }
 .bar:focus-visible .slot {
   stroke: var(--ink);
@@ -76,30 +70,76 @@
   stroke-width: 2;
   fill: none;
 }
+.written {
+  stroke: var(--ink);
+  stroke-width: 1.3;
+}
+.written ellipse {
+  fill: var(--ink);
+  stroke: none;
+}
+.written .beam {
+  stroke-width: 3.6;
+}
+.chart .written text {
+  stroke: none;
+  font-size: 12px;
+  font-style: italic;
+}
 .pad-row circle {
   fill: var(--mark);
-  opacity: 0.5;
+  opacity: 0.45;
 }
 .pad-row .interval {
   stroke: var(--mark);
-  stroke-width: 4;
+  stroke-width: 3;
 }
 .pad-row .halo {
   stroke: var(--page);
-  stroke-width: 8;
+  stroke-width: 7;
 }
 .pad-row.loud circle {
   fill: var(--accent);
 }
 .pad-row.loud .interval {
   stroke: var(--accent);
-  stroke-width: 6;
+  stroke-width: 4;
+}
+.chart .pad-row.loud .row-name,
+.chart .pad-row.loud .row-value {
+  font-weight: 700;
+}
+.band {
+  fill: var(--line);
+  opacity: 0.45;
+}
+.line {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.5;
+}
+.point {
+  fill: var(--mark);
+  stroke: var(--page);
+  stroke-width: 2;
+}
+.point.faint {
+  fill-opacity: 0.6;
+}
+.average {
+  stroke: var(--mark);
+  stroke-width: 3;
+}
+.column {
+  fill: var(--mark);
+}
+.narrow {
+  max-width: 680px;
 }
 
 .numbers summary {
   cursor: pointer;
-  font-weight: 700;
-  padding: 6px 0;
+  padding: 4px 0;
 }
 table {
   border-collapse: collapse;
@@ -108,44 +148,19 @@ table {
 th,
 td {
   text-align: right;
-  padding: 7px 22px 7px 0;
+  font-weight: 400;
+  padding: 6px 22px 6px 0;
   border-bottom: 1px solid var(--line);
 }
 th:first-child {
   text-align: left;
 }
-
+thead th {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
 @media (max-width: 860px) {
-  .headline,
   .two-up {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .top {
-    border-bottom-width: 4px;
-  }
-  .top nav {
-    width: 100%;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pad-line .struck,
-  .pad-line .spark {
-    transition: opacity 0.12s;
-  }
-  /* On is instant and only the fade out is eased, so the light never lags the stick. */
-  .pad-line .lit .struck,
-  .pad-line .lit .spark {
-    transition: none;
-  }
-}
-@media (min-width: 1100px) {
-  .floor {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 40px;
-  }
-  .floor .controls {
-    flex-direction: column;
-    align-items: stretch;
   }
 }

@@ -2,7 +2,7 @@ import type { RepResult } from '../stats/read-rep.ts'
 import { noteOffsets } from '../stats/stats.ts'
 import { ticks, useWidth } from './charts.ts'
 
-const ROW = 46
+const ROW = 42
 const TOP = 26
 const RIGHT = 104 // room for the average at the end of each row
 
