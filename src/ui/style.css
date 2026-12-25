@@ -828,6 +828,7 @@ img.photo {
   gap: 14px;
 }
 .report h1 {
+  margin-bottom: 8px;
   font-size: 3rem;
 }
 .report h2 {
@@ -853,6 +854,7 @@ img.photo {
   gap: 8px 56px;
 }
 .report-gaps strong {
+  display: block;
   font: 700 4rem/1 var(--title);
 }
 .report-finding {
