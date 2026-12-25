@@ -181,3 +181,20 @@ export function spearman(x: number[], y: number[]): number {
   const top = a.reduce((s, v, i) => s + (v - ma) * (b[i]! - mb), 0)
   return top / Math.sqrt(a.reduce((s, v) => s + (v - ma) ** 2, 0) * b.reduce((s, v) => s + (v - mb) ** 2, 0))
 }
+/** 95% interval for the ear test. Resamples whole reps. */
+export function spearmanInterval(x: number[], y: number[]): Interval {
+  const rand = seeded(S.seed)
+  const out: number[] = []
+  for (let r = 0; r < S.resamples; r++) {
+    const i = x.map(() => Math.floor(rand() * x.length))
+    const v = spearman(
+      i.map((k) => x[k]!),
+      i.map((k) => y[k]!),
+    )
+    if (Number.isFinite(v)) out.push(v)
+  }
+  return interval(
+    out.sort((a, b) => a - b),
+    0.95,
+  )
+}
