@@ -4,6 +4,10 @@ Shows how tightly a drumline section plays together.
 
 **Live site:** https://anirudhrajesh24-hub.github.io/drumline-timing/
 
+![The Results screen, showing a simulated rep where pad 4 played early](docs/results.png)
+
+_This rep is simulated. No one played it._
+
 ## The problem
 
 When a rep is dirty, everybody hears it. Hearing _why_ is harder. One pad might rush every note, or the
