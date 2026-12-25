@@ -4,11 +4,16 @@
 const uint8_t PADS = 5;                    // 2, 5 or 6
 const uint16_t PEAK_US = 3000;             // look for the peak this long
 const uint32_t IGNORE_US = 45000;          // then ignore this pad (rebound and ringing)
+const uint8_t QUEUE = 16;                  // must be a power of 2
 
 struct Pad { uint16_t threshold; uint16_t peak; uint32_t hitAt; uint8_t state; };
+struct Hit { uint8_t pad; uint32_t at; uint16_t peak; };
 enum { WAITING, FINDING_PEAK, IGNORING };
 
 Pad pads[PADS];
+Hit queue[QUEUE];
+uint8_t head = 0, tail = 0;
+uint16_t dropped = 0;
 
 uint16_t convertOnce() {
   ADCSRA |= _BV(ADSC);
@@ -42,9 +47,9 @@ void scanPad(uint8_t i) {
   } else if (p.state == FINDING_PEAK) {
     if (v > p.peak) p.peak = v;
     if (now - p.hitAt >= PEAK_US) {
-      Serial.print(i + 1); Serial.print(',');
-      Serial.print(p.hitAt); Serial.print(',');
-      Serial.println(p.peak);
+      uint8_t next = (head + 1) & (QUEUE - 1);
+      if (next == tail) dropped++;
+      else { queue[head] = { (uint8_t)(i + 1), p.hitAt, p.peak }; head = next; }
       p.state = IGNORING;
     }
   } else if (now - p.hitAt >= IGNORE_US && v < p.threshold) {
@@ -52,6 +57,18 @@ void scanPad(uint8_t i) {
   }
 }
 
+// Only print when the whole line fits in the serial buffer. Otherwise printing would
+// pause the loop and make other pads' times late when a whole section hits together.
+void sendOne() {
+  if (head == tail || Serial.availableForWrite() < 20) return;
+  Hit &h = queue[tail];
+  Serial.print(h.pad); Serial.print(',');
+  Serial.print(h.at); Serial.print(',');
+  Serial.println(h.peak);
+  tail = (tail + 1) & (QUEUE - 1);
+}
+
 void loop() {
   for (uint8_t i = 0; i < PADS; i++) scanPad(i);
+  sendOne();
 }
