@@ -168,3 +168,16 @@ export function smallestRealChange(sessions: number[][], repsCompared: number) {
     early: df < S.minFirmDf,
   }
 }
+
+const ranks = (a: number[]) =>
+  a.map((x) => {
+    const below = a.filter((y) => y < x).length
+    return below + (a.filter((y) => y === x).length + 1) / 2 // ties share the average rank
+  })
+/** Spearman rank correlation, for the instructor ear test. */
+export function spearman(x: number[], y: number[]): number {
+  const [a, b] = [ranks(x), ranks(y)]
+  const [ma, mb] = [mean(a), mean(b)]
+  const top = a.reduce((s, v, i) => s + (v - ma) * (b[i]! - mb), 0)
+  return top / Math.sqrt(a.reduce((s, v) => s + (v - ma) ** 2, 0) * b.reduce((s, v) => s + (v - mb) ** 2, 0))
+}
