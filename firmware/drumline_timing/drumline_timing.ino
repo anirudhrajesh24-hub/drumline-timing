@@ -1,7 +1,14 @@
 // Drumline timing hub for an Arduino Uno R3 (ATmega328P, 16 MHz).
-// For now it prints the raw sensor values, to check the wiring.
+// Sends one line per hit: pad,time_in_microseconds,peak
 
 const uint8_t PADS = 5;                    // 2, 5 or 6
+const uint16_t PEAK_US = 3000;             // look for the peak this long
+const uint32_t IGNORE_US = 45000;          // then ignore this pad (rebound and ringing)
+
+struct Pad { uint16_t threshold; uint16_t peak; uint32_t hitAt; uint8_t state; };
+enum { WAITING, FINDING_PEAK, IGNORING };
+
+Pad pads[PADS];
 
 uint16_t convertOnce() {
   ADCSRA |= _BV(ADSC);
@@ -17,6 +24,7 @@ uint16_t readPad(uint8_t channel) {
 
 void setup() {
   Serial.begin(115200);
+  for (uint8_t i = 0; i < PADS; i++) pads[i] = { 60, 0, 0, WAITING };
   DIDR0 = 0x3F;                            // turn off unused digital inputs on A0 to A5
   // Converter clock = 16 MHz / 32. Faster than Arduino's default, and still accurate
   // enough here because we need timing, not precise voltage.
@@ -25,9 +33,25 @@ void setup() {
   Serial.println(PADS);
 }
 
+void scanPad(uint8_t i) {
+  Pad &p = pads[i];
+  uint16_t v = readPad(i);
+  uint32_t now = micros();
+  if (p.state == WAITING) {
+    if (v >= p.threshold) { p.hitAt = now; p.peak = v; p.state = FINDING_PEAK; }
+  } else if (p.state == FINDING_PEAK) {
+    if (v > p.peak) p.peak = v;
+    if (now - p.hitAt >= PEAK_US) {
+      Serial.print(i + 1); Serial.print(',');
+      Serial.print(p.hitAt); Serial.print(',');
+      Serial.println(p.peak);
+      p.state = IGNORING;
+    }
+  } else if (now - p.hitAt >= IGNORE_US && v < p.threshold) {
+    p.state = WAITING;
+  }
+}
+
 void loop() {
-  Serial.print('#');
-  for (uint8_t i = 0; i < PADS; i++) { Serial.print(' '); Serial.print(readPad(i)); }
-  Serial.println();
-  delay(100);
+  for (uint8_t i = 0; i < PADS; i++) scanPad(i);
 }
