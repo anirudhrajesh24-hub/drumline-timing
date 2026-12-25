@@ -15,13 +15,15 @@ function contrast(a: string, b: string): number {
 
 describe.each(Object.entries(COLORS))('%s colors', (_, c) => {
   it('text is easy to read', () => {
-    for (const back of [c.floor, c.sheet])
-      for (const text of [c.ink, c.soft]) expect(contrast(text, back)).toBeGreaterThanOrEqual(4.5)
-    expect(contrast(c.accent, c.sheet)).toBeGreaterThanOrEqual(4.5)
+    for (const text of [c.ink, c.soft]) expect(contrast(text, c.page)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(c.accent, c.page)).toBeGreaterThanOrEqual(4.5)
     expect(contrast(c.onAccent, c.accent)).toBeGreaterThanOrEqual(4.5)
   })
+  it('the number on a pad is easy to read', () => {
+    expect(contrast(c.chalk, c.rubber)).toBeGreaterThanOrEqual(4.5)
+  })
   it('the accent stands out from ordinary marks by brightness, not only by hue', () => {
-    expect(contrast(c.mark, c.sheet)).toBeGreaterThanOrEqual(3)
+    expect(contrast(c.mark, c.page)).toBeGreaterThanOrEqual(3)
     expect(contrast(c.mark, c.accent)).toBeGreaterThanOrEqual(1.8)
   })
 })

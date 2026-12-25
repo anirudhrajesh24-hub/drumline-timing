@@ -3,7 +3,7 @@ button,
 .button {
   font: 700 1.2rem/1.2 var(--title);
   color: var(--ink);
-  background: var(--sheet);
+  background: var(--page);
   border: 3px solid var(--ink);
   border-radius: 0;
   padding: 11px 20px;
@@ -13,15 +13,15 @@ button,
 button:hover,
 .button:hover {
   background: var(--ink);
-  color: var(--floor);
+  color: var(--page);
 }
 button.primary {
   background: var(--ink);
-  color: var(--floor);
+  color: var(--page);
   min-width: 9.5em;
 }
 button.primary:hover {
-  background: var(--sheet);
+  background: var(--page);
   color: var(--ink);
 }
 button:disabled {
@@ -60,11 +60,11 @@ button:disabled {
   border: 3px solid var(--ink);
   margin-right: -3px;
   font: 700 1.1rem/1.2 var(--title);
-  background: var(--sheet);
+  background: var(--page);
 }
 .choices input:checked + span {
   background: var(--ink);
-  color: var(--floor);
+  color: var(--page);
 }
 .choices input:focus-visible + span {
   outline: 3px solid var(--ink);

@@ -18,7 +18,7 @@ export function offline(): Plugin {
     transformIndexHtml: () => [
       { tag: 'link', attrs: { rel: 'manifest', href: `${base}manifest.webmanifest` } },
       { tag: 'link', attrs: { rel: 'apple-touch-icon', href: `${base}icon-192.png` } },
-      { tag: 'meta', attrs: { name: 'theme-color', content: COLORS.light.floor } },
+      { tag: 'meta', attrs: { name: 'theme-color', content: COLORS.light.page } },
     ],
     closeBundle() {
       const manifest = {
@@ -27,8 +27,8 @@ export function offline(): Plugin {
         start_url: './',
         scope: './',
         display: 'standalone',
-        background_color: COLORS.light.floor,
-        theme_color: COLORS.light.floor,
+        background_color: COLORS.light.page,
+        theme_color: COLORS.light.page,
         icons: [192, 512].map((n) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),
       }
       writeFileSync(join(out, 'manifest.webmanifest'), JSON.stringify(manifest))

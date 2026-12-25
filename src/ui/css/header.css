@@ -30,7 +30,7 @@
 }
 .top nav a[aria-current] {
   background: var(--ink);
-  color: var(--floor);
+  color: var(--page);
 }
 .now {
   display: flex;

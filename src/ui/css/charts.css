@@ -1,6 +1,6 @@
 /* Charts */
 .sheet {
-  background: var(--sheet);
+  background: var(--page);
   padding: clamp(14px, 2vw, 30px);
 }
 .two-up {
@@ -39,7 +39,7 @@
   font-weight: 700;
 }
 .grid {
-  stroke: var(--faint);
+  stroke: var(--line);
 }
 .zero {
   stroke: var(--soft);
@@ -65,7 +65,7 @@
   fill: transparent;
 }
 .bar.active .slot {
-  fill: var(--faint);
+  fill: var(--line);
 }
 .bar:focus-visible .slot {
   stroke: var(--ink);
@@ -85,7 +85,7 @@
   stroke-width: 4;
 }
 .pad-row .halo {
-  stroke: var(--sheet);
+  stroke: var(--page);
   stroke-width: 8;
 }
 .pad-row.loud circle {
@@ -109,7 +109,7 @@ th,
 td {
   text-align: right;
   padding: 7px 22px 7px 0;
-  border-bottom: 1px solid var(--faint);
+  border-bottom: 1px solid var(--line);
 }
 th:first-child {
   text-align: left;

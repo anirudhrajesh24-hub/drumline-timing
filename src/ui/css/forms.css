@@ -26,7 +26,7 @@ select {
     Verdana,
     sans-serif;
   color: var(--ink);
-  background: var(--sheet);
+  background: var(--page);
   border: 3px solid var(--ink);
   border-radius: 0;
   padding: 8px 10px;
