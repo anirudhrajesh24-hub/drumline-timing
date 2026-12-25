@@ -32,7 +32,7 @@ export function readBackup(text: string): Everything {
 }
 
 export const REMIND_AFTER = 5
-const KEY = 'backed-up-sessions'
+const KEY = 'drumline-timing:backed-up'
 
 /** Remembers which sessions are in a backup, so editing or deleting others can't throw off the count. */
 export function markBackedUp(ids: string[]) {

@@ -4,7 +4,7 @@ import { createHub, DEFAULT_THRESHOLD } from './serial/hub.ts'
 import { browserSerial } from './serial/web-serial.ts'
 import { lights } from './ui/lights.ts'
 
-const KEY = 'trigger-levels'
+const KEY = 'drumline-timing:trigger-levels'
 
 function savedLevels(): number[] | undefined {
   try {
