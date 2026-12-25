@@ -9,4 +9,5 @@ export const SETTINGS = {
   seed: 2027,
   fastNoteMs: 94, // warn below this spacing, because grouping gets less reliable
   minFirmDf: 10, // fewer degrees of freedom than this is an "early estimate"
+  minReps: 3, // ask for at least this many reps in a session
 } as const
