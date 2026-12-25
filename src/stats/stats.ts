@@ -103,19 +103,22 @@ export function lateSpread(gaps: number[]) {
 }
 
 export type Finding =
-  { kind: 'empty' | 'missing'; text: string } | { kind: 'pad'; pad: number; average: number; text: string }
+  | { kind: 'empty' | 'missing' | 'clear'; text: string }
+  | { kind: 'pad'; pad: number; average: number; text: string }
+  | { kind: 'late'; text: string }
 
 export function analyzeRep(g: Grouped) {
   const { notes } = g
   const pads = notes[0]?.times.length ?? 0
   const gaps = notes.map(noteGap).filter((x) => x !== null)
   const results = padResults(notes)
+  const late = lateSpread(gaps)
   const expected = notes.length * pads
   const ms = (x: number) => `${Math.round(Math.abs(x))} ms`
   const worst = results
     .filter((r) => Math.abs(r.average) >= S.nameGapMs && (r.ci99.low > 0 || r.ci99.high < 0))
     .sort((a, b) => Math.abs(b.average) - Math.abs(a.average))[0]
-  let finding: Finding | null = null
+  let finding: Finding
   if (gaps.length < 8) finding = { kind: 'empty', text: 'Not enough notes yet. Record a longer rep.' }
   else if (g.missed / expected > S.missingLimit)
     finding = { kind: 'missing', text: 'Too many missed hits. Check the sensors first.' }
@@ -126,5 +129,11 @@ export function analyzeRep(g: Grouped) {
       average: worst.average,
       text: `In this rep, pad ${worst.pad} played about ${ms(worst.average)} ${worst.average < 0 ? 'early' : 'late'}.`,
     }
-  return { sectionGap: gaps.length ? median(gaps) : null, gaps, pads: results, finding }
+  else if (late?.found)
+    finding = {
+      kind: 'late',
+      text: `Tight at the start, then it spreads. The gap went from ${ms(late.start)} to ${ms(late.end)}.`,
+    }
+  else finding = { kind: 'clear', text: 'No single problem stands out.' }
+  return { sectionGap: gaps.length ? median(gaps) : null, gaps, pads: results, late, finding }
 }

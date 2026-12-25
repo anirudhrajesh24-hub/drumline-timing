@@ -6,8 +6,8 @@ import { rep } from './helpers.ts'
 
 describe('the one finding', () => {
   it('handles empty and very short reps', () => {
-    expect(analyzeRep(groupHits([], 5, 125)).finding?.kind).toBe('empty')
-    expect(analyzeRep(rep({ notes: 3 })).finding?.kind).toBe('empty')
+    expect(analyzeRep(groupHits([], 5, 125)).finding.kind).toBe('empty')
+    expect(analyzeRep(rep({ notes: 3 })).finding.kind).toBe('empty')
   })
   it('flags a dead sensor', () =>
     expect(
@@ -17,6 +17,6 @@ describe('the one finding', () => {
           5,
           125,
         ),
-      ).finding?.kind,
+      ).finding.kind,
     ).toBe('missing'))
 })
