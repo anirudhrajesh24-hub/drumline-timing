@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { app, finishRep, useApp } from '../../app-state.ts'
+import { keepSaved } from '../../library.ts'
 import { EXERCISES } from '../../my-line.ts'
 import type { Hit } from '../../serial/protocol.ts'
 import { simOptions } from '../../sim/controls.ts'
@@ -25,6 +26,7 @@ export function Record() {
     rep.stop()
     setCount(null)
     finishRep(rep.hits, true)
+    void keepSaved()
     go('results')
   }
   const start = () => {

@@ -536,3 +536,103 @@ button.stop {
   margin: 0;
   font: 700 1.9rem/1 var(--title);
 }
+
+/* Season, Compare, Connect */
+.stack {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.bar-below {
+  margin-bottom: 20px;
+}
+.empty {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.empty h2,
+.way-in h2 {
+  font-size: 1.8rem;
+}
+.way-in {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.way-in + .way-in {
+  border-top: 3px solid var(--ink);
+  padding-top: 24px;
+}
+.lead {
+  font-size: 1.25rem;
+  max-width: 44em;
+  margin-bottom: 18px;
+}
+.scroll {
+  overflow-x: auto;
+  position: relative; /* keeps the hidden column title inside, or it widens the whole page */
+}
+.scroll table {
+  width: 100%;
+}
+.scroll td:nth-child(2) {
+  text-align: left;
+}
+.scroll th:nth-child(2) {
+  text-align: left;
+}
+.row-actions {
+  white-space: nowrap;
+}
+.row-actions button {
+  font-size: 1.05rem;
+  padding: 6px 12px;
+  margin-left: 6px;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+select {
+  max-width: 100%;
+}
+.field {
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+.band {
+  fill: var(--boards);
+  opacity: 0.45;
+}
+.line {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.point {
+  fill: var(--mark);
+  stroke: var(--sheet);
+  stroke-width: 2;
+}
+.point.faint {
+  fill-opacity: 0.6;
+}
+.average {
+  stroke: var(--mark);
+  stroke-width: 4;
+}
+.after {
+  padding-top: 20px;
+}
+.saved {
+  font: 700 1.2rem/1.2 var(--title);
+  padding: 14px 20px 14px 0;
+}
+.stack > .field {
+  justify-self: start;
+}

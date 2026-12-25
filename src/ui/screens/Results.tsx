@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { app, runItAgain, useApp } from '../../app-state.ts'
+import { exportCsv, isSaved, saveCurrent } from '../../library.ts'
 import type { Session } from '../../session.ts'
 import { SETTINGS as S } from '../../settings.ts'
 import { NOTE_SPEED, noteHits } from '../../sound/replay.ts'
@@ -23,7 +24,7 @@ const SPEEDS = [
 ]
 
 export function Results() {
-  const { session, index } = useApp()
+  const { session, index, saved } = useApp()
   const { setup } = session
   const rep = session.reps[index]!
   const result = readRep(rep, setup)
@@ -79,6 +80,16 @@ export function Results() {
         <Counts result={result} />
         <PadTable result={result} />
       </section>
+      <div className="controls after">
+        {isSaved(session, saved.sessions) ? (
+          <p className="saved">Saved</p>
+        ) : (
+          <button className="primary" onClick={() => void saveCurrent()}>
+            Save session
+          </button>
+        )}
+        <button onClick={() => exportCsv(session)}>Export CSV</button>
+      </div>
     </main>
   )
 }
