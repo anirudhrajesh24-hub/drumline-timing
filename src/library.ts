@@ -104,3 +104,16 @@ export async function importCsv(file: File): Promise<string | null> {
     return 'That file has no hits this site can read. It needs lines like 4,18234512,611.'
   }
 }
+
+/** Pass the same id again to update a test that's still going. */
+export function saveCheck(
+  kind: string,
+  simulated: boolean,
+  data: unknown,
+  id: string = newId(),
+): Promise<boolean> {
+  return guard(async () => {
+    await store.saveCheck({ id, kind, at: new Date().toISOString(), simulated, data })
+    await refresh()
+  })
+}
