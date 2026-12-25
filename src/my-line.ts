@@ -4,6 +4,12 @@
  */
 export const SITE_NAME = 'Drumline Timing'
 
+/** Why I started this, in my own words. While it's empty the site shows a blank spot. */
+export const WHY = ''
+
+/** A photo of our real pads. Put the file in the public folder and its name here, like 'pads.jpg'. */
+export const PHOTO = ''
+
 /** What the line says about a rep. */
 export const WORDS = { messy: 'dirty', messier: 'dirtier', tight: 'clean', tighter: 'cleaner' }
 
