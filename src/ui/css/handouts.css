@@ -1,4 +1,4 @@
-/* Band room, report, share */
+/* Band room: as big as it goes, for a laptop on a stand across the room. */
 .band-room {
   min-height: 100vh;
   display: grid;
@@ -6,14 +6,21 @@
   align-items: center;
   padding: 3vh 0;
 }
+#root:has(.band-room) {
+  max-width: none;
+  padding-bottom: 0;
+}
 .band-room .gap-number {
-  font-size: min(38vw, 62vh);
+  font-size: min(27vw, 50vh);
+}
+.band-room .gap-meaning {
+  font-size: min(1.8vw, 3.4vh);
 }
 .band-room .finding h1 {
-  font-size: min(7vw, 13vh);
+  font-size: min(5vw, 9.5vh);
 }
 .band-room .finding > p {
-  font-size: min(2.6vw, 5vh);
+  font-size: min(2.4vw, 4.6vh);
 }
 .band-room .pad-line {
   max-height: 30vh;
@@ -26,70 +33,65 @@
   align-items: center;
   gap: 14px;
 }
-.share {
-  flex: 1 1 320px;
+@media (max-width: 760px) {
+  .band-room .gap-number {
+    font-size: 40vw;
+  }
+  .band-room .gap-meaning {
+    font-size: 1rem;
+  }
+  .band-room .finding h1 {
+    font-size: 9vw;
+  }
+  .band-room .finding > p {
+    font-size: 1.15rem;
+  }
 }
-.share input {
-  width: 100%;
-  font-size: 0.95rem;
-}
+
+/* The page for the instructor's binder */
 .report {
-  max-width: 860px;
+  max-width: 760px;
   display: grid;
-  gap: 14px;
-}
-.report h1 {
-  margin-bottom: 8px;
-  font-size: 3rem;
+  gap: 12px;
+  border: 1px solid var(--line);
+  padding: clamp(18px, 4vw, 44px);
 }
 .report h2 {
-  border-top: 3px solid var(--ink);
-  padding-top: 12px;
+  margin-top: 14px;
 }
 .facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 40px;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 18px;
   margin: 0;
+}
+.facts div {
+  display: contents;
 }
 .facts dt {
   color: var(--soft);
 }
 .facts dd {
   margin: 0;
-  font: 700 1.6rem/1.1 var(--title);
 }
 .report-gaps {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 56px;
+  gap: 8px 48px;
 }
 .report-gaps strong {
   display: block;
-  font: 700 4rem/1 var(--title);
-}
-.report-finding {
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1.1;
 }
 .write-here {
   height: 2rem;
   border-bottom: 1px solid var(--soft);
 }
 .report footer {
+  margin-top: 10px;
   font-size: 0.85rem;
   color: var(--soft);
-}
-@media (max-width: 860px) {
-  .band-room .gap-number {
-    font-size: 46vw;
-  }
-  .band-room .finding h1 {
-    font-size: 11vw;
-  }
-  .band-room .finding > p {
-    font-size: 1.2rem;
-  }
 }
 @media print {
   :root {
@@ -100,14 +102,12 @@
   .screen-only {
     display: none;
   }
-  .sheet {
-    background: none;
+  .report {
+    border: 0;
     padding: 0;
   }
-  /* Printers drop background colors, so the tag needs an outline to survive on paper. */
   .simulated {
-    background: none;
     color: #000;
-    border: 2pt solid #000;
+    border-color: #000;
   }
 }
