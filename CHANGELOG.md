@@ -5,6 +5,7 @@
 - New look: white page, black ink, one red, ordinary buttons
 - The exercise is written out under the gap chart
 - Pads, wiring picture and icon redrawn
+- Fixed: changing the notes per beat left the old exercise name on the rep
 
 ## 0.1.0 - 2026-12-25
 
