@@ -490,6 +490,12 @@ button.stop {
   font: 700 1.6rem/1.2 var(--title);
   min-height: 1.2em;
 }
+/* The count gets wider as hits come in. On a line of its own, it can't push Stop out from under a thumb. */
+@media (max-width: 860px) {
+  .take {
+    flex-direction: column;
+  }
+}
 .sim-panel {
   display: grid;
   gap: 16px;
