@@ -15,6 +15,5 @@ CLAUDE.md
 .claude/
 
 # Real practice data stays on the laptop that recorded it
-*.season.json
-*.season.json.gz
-recordings/
+drumline-timing-backup-*.json
+*drumline-timing-20*.csv
