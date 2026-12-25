@@ -24,6 +24,6 @@ test('the main path works with no internet after one visit', async ({ page, cont
   await page.reload()
   await page.getByRole('link', { name: 'Season' }).click()
   await expect(page.getByRole('button', { name: 'Open' })).toHaveCount(1)
-  // Both fonts came from storage too, so it still looks right.
-  expect(await page.evaluate(() => document.fonts.check('700 20px "Barlow Condensed"'))).toBe(true)
+  // The font came from storage too, so it still looks right.
+  expect(await page.evaluate(() => document.fonts.check('700 20px "Atkinson Hyperlegible"'))).toBe(true)
 })

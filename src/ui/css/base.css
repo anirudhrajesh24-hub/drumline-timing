@@ -1,9 +1,10 @@
 /* Sizes are large on purpose: this gets read from six feet away in a band room. */
 :root {
   --faint: color-mix(in srgb, var(--soft) 30%, transparent); /* gridlines, in both modes */
-  --title: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --title: 'Atkinson Hyperlegible', Verdana, sans-serif;
   font:
-    500 clamp(17px, 0.5vw + 14px, 22px) / 1.4 'Barlow',
+    400 clamp(17px, 0.5vw + 14px, 22px) / 1.4 'Atkinson Hyperlegible',
+    Verdana,
     sans-serif;
   color: var(--ink);
   background: var(--floor) var(--boards-tile);
