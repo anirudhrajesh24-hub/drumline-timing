@@ -7,7 +7,7 @@
     .hot { fill: none; stroke: #b3121c; stroke-width: 3 } .gnd { fill: none; stroke: #2a1710; stroke-width: 3 }
     .part { fill: #f3dfbd; stroke: #2a1710; stroke-width: 2 } .bar { stroke: #2a1710; stroke-width: 4 } .dot { fill: #2a1710 }
   </style>
-  <rect width="760" height="420" fill="#fffaf0"/>
+  <rect width="760" height="420" fill="#fff"/>
   <text x="20" y="34" class="b">Same four parts for every pad</text>
   <text x="96" y="72" class="s">piezo disc</text><text x="186" y="72" class="s">1 megohm</text>
   <text x="340" y="72" class="s">10 kilohm</text><text x="440" y="72" class="s">5.1 V Zener, stripe up</text><text x="672" y="72" class="s">Arduino</text>
