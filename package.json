@@ -1,7 +1,7 @@
 {
   "name": "drumline-timing",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Shows how tightly a drumline section plays together.",
   "license": "MIT",
   "type": "module",
