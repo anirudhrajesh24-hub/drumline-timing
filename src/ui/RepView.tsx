@@ -65,7 +65,11 @@ export function RepView({
         </div>
       </section>
       <section className="sheet two-up">
-        <GapChart result={result} onPlay={(n) => start(noteHits(result.notes[n]!), NOTE_SPEED)} />
+        <GapChart
+          result={result}
+          notesPerBeat={setup.notesPerBeat}
+          onPlay={(n) => start(noteHits(result.notes[n]!), NOTE_SPEED)}
+        />
         <PadChart result={result} pads={setup.pads} />
         <Counts result={result} />
         <PadTable result={result} />

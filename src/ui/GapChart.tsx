@@ -2,17 +2,19 @@ import { useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { RepResult } from '../stats/read-rep.ts'
 import { median, noteGap } from '../stats/stats.ts'
 import { ticks, useWidth } from './charts.ts'
+import { WrittenNotes } from './WrittenNotes.tsx'
 
-const HEIGHT = 250
-const PAD = { left: 40, right: 8, top: 26, bottom: 30 }
+const HEIGHT = 290
+const PAD = { left: 34, right: 4, top: 26, bottom: 74 }
 
 interface Props {
   result: RepResult
+  notesPerBeat: number
   onPlay: (note: number) => void
 }
 
 /** One bar per note: how long from the first pad to the last. */
-export function GapChart({ result, onPlay }: Props) {
+export function GapChart({ result, notesPerBeat, onPlay }: Props) {
   const { ref, width } = useWidth()
   const [active, setActive] = useState<number | null>(null)
   const notes = result.notes.map((n) => ({ gap: noteGap(n), short: n.times.includes(null), times: n.times }))
@@ -23,12 +25,12 @@ export function GapChart({ result, onPlay }: Props) {
   const top = scale.at(-1)!
   const inner = width - PAD.left - PAD.right
   const slot = inner / notes.length
-  const bar = Math.min(24, Math.max(2, slot - 2))
+  const bar = Math.min(16, Math.max(2, slot * 0.62))
   const y = (ms: number) => PAD.top + (1 - ms / top) * (HEIGHT - PAD.top - PAD.bottom)
   const middle = median(gaps)
   const lateFrom = result.finding.kind === 'late' ? notes.length - (notes.length >> 2) : Infinity
-  // Label every 4th note, or fewer when there isn't room.
-  const every = [4, 8, 16, 32].find((n) => n * slot >= 28) ?? 32
+  // Number the first note of each beat, or skip some beats when there isn't room.
+  const every = [1, 2, 4, 8, 16].map((n) => n * notesPerBeat).find((n) => n * slot >= 28) ?? notes.length
 
   const move = (e: KeyboardEvent) => {
     const from = active ?? 0
@@ -104,7 +106,7 @@ export function GapChart({ result, onPlay }: Props) {
                   width={slot}
                   height={y(0) - PAD.top}
                 />
-                <path d={roundTop(x, y(0) - height, bar, height)} />
+                <rect className="gap" x={x} y={y(0) - height} width={bar} height={height} />
                 {n.short && (
                   <path className="miss" d={cross(x + bar / 2, y(0) - height - 9, Math.min(4, bar / 2))} />
                 )}
@@ -116,6 +118,13 @@ export function GapChart({ result, onPlay }: Props) {
               </g>
             )
           })}
+          <WrittenNotes
+            count={notes.length}
+            perBeat={notesPerBeat}
+            left={PAD.left}
+            slot={slot}
+            top={y(0) + 12}
+          />
           <line className="middle" x1={PAD.left} x2={width - PAD.right} y1={y(middle)} y2={y(middle)} />
           {lateFrom < Infinity && (
             <text className="note-label" x={width - PAD.right} y={12} textAnchor="end">
@@ -138,10 +147,5 @@ function describe(n: { gap: number | null; times: (number | null)[] }, i: number
   return `Note ${i + 1}: ${n.gap.toFixed(1)} ms. Pad ${played[0]!.pad} first, pad ${played.at(-1)!.pad} last.`
 }
 
-/** Rounded at the data end, square on the baseline. */
-function roundTop(x: number, y: number, w: number, h: number): string {
-  const r = Math.min(4, w / 2, h)
-  return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`
-}
 const cross = (x: number, y: number, r: number) =>
   `M${x - r} ${y - r}L${x + r} ${y + r}M${x + r} ${y - r}L${x - r} ${y + r}`
