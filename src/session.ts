@@ -7,6 +7,14 @@ export interface Setup {
   notesPerBeat: number
   pads: number
 }
+export const BEAT_NAMES: Record<number, string> = {
+  1: 'Quarters',
+  2: 'Eighths',
+  3: 'Triplets',
+  4: 'Sixteenths',
+  6: 'Sextuplets',
+}
+
 export interface Rep {
   id: string
   recordedAt: string // ISO date
@@ -36,3 +44,15 @@ export const newSession = (setup: Setup, simulated: boolean, reps: Rep[]): Sessi
   setup,
   reps,
 })
+
+/**
+ * Adds a rep to the session it belongs to. A new exercise, tempo, pad count or data source starts a
+ * new session, because those reps can't be compared.
+ */
+export function addRep(session: Session, setup: Setup, simulated: boolean, hits: Hit[]): Session {
+  const rep = newRep(hits)
+  if (setupKey(session) !== setupKey({ setup, simulated })) return newSession(setup, simulated, [rep])
+  // The sample becomes a normal session once someone plays along with it.
+  const id = session.id === 'sample' ? newId() : session.id
+  return { ...session, id, reps: [...session.reps, rep] }
+}
