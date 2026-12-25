@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const screens = ['results', 'record']
+const screens = ['results', 'record', 'connect', 'season', 'compare']
 
 for (const colorScheme of ['light', 'dark'] as const)
   for (const screen of screens)
