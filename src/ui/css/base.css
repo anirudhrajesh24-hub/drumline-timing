@@ -1,10 +1,7 @@
-/* Sizes are large on purpose: this gets read from six feet away in a band room. */
+/* Body text is a little larger than most sites, because this gets read from a few feet away in a band room. */
 :root {
-  --title: 'Atkinson Hyperlegible', Verdana, sans-serif;
-  font:
-    400 clamp(17px, 0.5vw + 14px, 22px) / 1.4 'Atkinson Hyperlegible',
-    Verdana,
-    sans-serif;
+  --type: 'Atkinson Hyperlegible', Verdana, sans-serif;
+  font: 400 clamp(17px, 0.3vw + 14.5px, 20px) / 1.5 var(--type);
   color: var(--ink);
   background: var(--page);
 }
@@ -15,9 +12,9 @@ body {
   margin: 0;
 }
 #root {
-  max-width: 1500px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 clamp(14px, 2.5vw, 44px) 60px;
+  padding: 0 clamp(14px, 2.5vw, 32px) 70px;
 }
 h1,
 h2,
@@ -32,15 +29,26 @@ fieldset {
 h1,
 h2,
 h3 {
-  font-family: var(--title);
   font-weight: 700;
-  line-height: 1.05;
-  text-wrap: balance;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 1.75rem;
+}
+h2 {
+  font-size: 1.2rem;
+}
+h3 {
+  font-size: 1rem;
 }
 a {
   color: inherit;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--accent);
 }
 :focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
