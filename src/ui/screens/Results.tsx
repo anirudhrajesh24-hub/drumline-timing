@@ -1,39 +1,26 @@
-import { useState } from 'react'
 import { app, runItAgain, useApp } from '../../app-state.ts'
 import { exportCsv, isSaved, saveCurrent } from '../../library.ts'
 import type { Session } from '../../session.ts'
 import { SETTINGS as S } from '../../settings.ts'
-import { NOTE_SPEED, noteHits } from '../../sound/replay.ts'
-import { isFast, readRep } from '../../stats/read-rep.ts'
 import { sayFinding } from '../../stats/say.ts'
-import { Counts } from '../Counts.tsx'
-import { GapChart } from '../GapChart.tsx'
-import { Headline } from '../Headline.tsx'
-import { PadChart } from '../PadChart.tsx'
-import { PadLine } from '../PadLine.tsx'
-import { PadTable } from '../PadTable.tsx'
+import { RepView } from '../RepView.tsx'
 import { go } from '../route.ts'
+import { ShareButton } from '../ShareButton.tsx'
 import { Strip } from '../Strip.tsx'
 import { Tally } from '../Tally.tsx'
-import { usePlayer } from '../usePlayer.ts'
-
-const SPEEDS = [
-  { name: 'Full', speed: 1 },
-  { name: 'Half', speed: 0.5 },
-  { name: 'Quarter', speed: 0.25 },
-]
 
 export function Results() {
   const { session, index, saved } = useApp()
   const { setup } = session
-  const rep = session.reps[index]!
-  const result = readRep(rep, setup)
   const said = sayFinding(session, index)
-  const { playing, start, stop } = usePlayer(setup.pads)
-  const [speed, setSpeed] = useState(1)
   const again = () => {
     runItAgain()
     go('record')
+  }
+  const bandRoom = () => {
+    // Phones can refuse full screen. The view still works without it.
+    void document.documentElement.requestFullscreen?.().catch(() => {})
+    go('band')
   }
 
   return (
@@ -42,44 +29,12 @@ export function Results() {
         {setup.exercise} at {setup.bpm}
       </Strip>
       <RepPicker session={session} index={index} />
-      <Headline gap={result.sectionGap} said={said}>
+      <RepView session={session} index={index}>
         <div className="fix-it">
           <button onClick={again}>{said.pad ? 'Run it again' : 'Record another rep'}</button>
           {said.pad && <Tally streak={said.streak} />}
         </div>
-      </Headline>
-      {isFast(setup) && <p className="warn">Fast tempo, check the grouping.</p>}
-      <section className="floor" aria-label="Replay">
-        <PadLine pads={setup.pads} named={said.pad} />
-        <div className="controls">
-          <button className="primary" onClick={() => (playing ? stop() : start(rep.hits, speed))}>
-            {playing ? 'Stop' : 'Play the rep'}
-          </button>
-          <fieldset className="choices">
-            <legend>Speed</legend>
-            {SPEEDS.map((s) => (
-              <label key={s.name}>
-                <input
-                  type="radio"
-                  name="speed"
-                  checked={speed === s.speed}
-                  onChange={() => {
-                    setSpeed(s.speed)
-                    if (playing) start(rep.hits, s.speed)
-                  }}
-                />
-                <span>{s.name}</span>
-              </label>
-            ))}
-          </fieldset>
-        </div>
-      </section>
-      <section className="sheet two-up">
-        <GapChart result={result} onPlay={(n) => start(noteHits(result.notes[n]!), NOTE_SPEED)} />
-        <PadChart result={result} pads={setup.pads} />
-        <Counts result={result} />
-        <PadTable result={result} />
-      </section>
+      </RepView>
       <div className="controls after">
         {isSaved(session, saved.sessions) ? (
           <p className="saved">Saved</p>
@@ -88,7 +43,12 @@ export function Results() {
             Save session
           </button>
         )}
+        <button onClick={bandRoom}>Band room view</button>
+        <a className="button" href="#/report">
+          Rehearsal report
+        </a>
         <button onClick={() => exportCsv(session)}>Export CSV</button>
+        <ShareButton session={session} rep={session.reps[index]!} />
       </div>
     </main>
   )
