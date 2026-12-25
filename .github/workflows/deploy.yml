@@ -13,16 +13,19 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   deploy:
     # A pull request from a fork can also come from a branch called main, so check it was a push.
+    # Checks can finish out of order. github.sha is the newest commit on main, so an older one is skipped
+    # instead of replacing it on the live site.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_sha == github.sha)
+    # On the job, not the whole file, so a skipped run can't cancel a real one.
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
