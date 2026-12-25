@@ -29,3 +29,21 @@ Choices made along the way, with the reason for each.
 - **Sessions save when you hit Save, then keep themselves up to date.** Practice runs don't fill the season.
 - **Restoring adds to what's there.** It never deletes anything, and a damaged file changes nothing.
 - **Sessions can be deleted,** after a second click. One bad session would throw off normal variation.
+
+## Arduino connection
+
+- **CI compiles the Arduino program** for an Uno on every push, so a broken program can't sit unnoticed.
+- **Hits before "# ready" are ignored.** Opening the port restarts an Uno, and leftover lines from before the
+  restart use the old clock.
+- **Unplugging throws out the rep.** The clock starts over, so hits from before and after can't be compared.
+- **Pad count comes from the Arduino,** since the program already says how many pads it has.
+- **The sensitivity slider multiplies instead of adding.** Going from a trigger level of 20 to 40 matters far
+  more than going from 900 to 920. Levels are remembered and sent again after a restart.
+
+## Tests
+
+- **Hardware and ear tests save raw hits,** so an old run can be measured again if the math ever changes.
+- **In the same-pad test, a hit only one sensor caught counts against the score.** Leaving it out would make
+  the result look better than it is.
+- **In the miss test, double triggers are counted apart,** so they can't cover up a miss.
+- **The miss test starts on eighths.** 100 strokes at 180 bpm is playable that way. It can be changed.
