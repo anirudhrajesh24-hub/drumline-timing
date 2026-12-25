@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#e3bd88"/>
-  <path d="M164 60H348L452 164V348L348 452H164L60 348V164Z" fill="#c08a4e" stroke="#2a1710" stroke-width="16"/>
-  <circle cx="256" cy="256" r="154" fill="#4a3a33"/>
-  <circle cx="256" cy="256" r="126" fill="none" stroke="#c08a4e" stroke-width="6"/>
-  <path d="M186 208V304M226 184V328M266 214V298M306 160V352M340 204V308" stroke="#f6e3c5" stroke-width="20"/>
+  <!-- Five pads on one note, seen on a timeline. The fourth one is early. -->
+  <rect width="512" height="512" fill="#fff" />
+  <path d="M272 40h70v70h-70zM272 130h70v70h-70zM272 220h70v70h-70zM272 400h70v70h-70z" fill="#1a1a1a" />
+  <path d="M150 310h70v70h-70z" fill="#c4161c" />
 </svg>
