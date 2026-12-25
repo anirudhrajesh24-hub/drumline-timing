@@ -21,12 +21,12 @@ describe('grouping', () => {
   })
   it('finds 32 clean notes', () => {
     const g = rep({})
-    expect([g.notes.length, g.missed, g.extras]).toEqual([32, 0, 0])
+    expect([g.notes.length, g.missed, g.extras, g.strays]).toEqual([32, 0, 0, 0])
   })
-  it('counts misses and extras', () => {
+  it('counts misses, extras and strays', () => {
     const h = simulate({ notes: 4 }).filter((x) => !(x.pad === 2 && x.timeMs < 1050))
-    h.push({ pad: 1, timeMs: 1010, peak: 90 })
+    h.push({ pad: 1, timeMs: 1010, peak: 90 }, { pad: 3, timeMs: 1062, peak: 90 })
     const g = groupHits(h, 5, 125)
-    expect([g.notes.length, g.missed, g.extras]).toEqual([4, 1, 1])
+    expect([g.notes.length, g.missed, g.extras, g.strays]).toEqual([4, 1, 1, 1])
   })
 })

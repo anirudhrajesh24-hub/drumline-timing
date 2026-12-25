@@ -8,6 +8,7 @@ export interface Grouped {
   notes: Note[]
   missed: number
   extras: number
+  strays: number
 }
 
 /** Expected time between notes, in ms. */
@@ -27,9 +28,14 @@ export function groupHits(hits: Hit[], pads: number, spacing: number): Grouped {
     if (g.times[h.pad - 1] === null) g.times[h.pad - 1] = h.timeMs
     else g.extras++
   }
+  // A lone hit from one pad in a bigger section is a stray, not a note everyone else missed.
+  const isNote = (g: { times: (number | null)[] }) =>
+    pads < 3 || g.times.filter((t) => t !== null).length >= 2
+  const real = groups.filter(isNote)
   return {
-    notes: groups.map((g) => ({ times: g.times })),
-    missed: groups.reduce((n, g) => n + g.times.filter((t) => t === null).length, 0),
-    extras: groups.reduce((n, g) => n + g.extras, 0),
+    notes: real.map((g) => ({ times: g.times })),
+    missed: real.reduce((n, g) => n + g.times.filter((t) => t === null).length, 0),
+    extras: real.reduce((n, g) => n + g.extras, 0),
+    strays: groups.length - real.length,
   }
 }
