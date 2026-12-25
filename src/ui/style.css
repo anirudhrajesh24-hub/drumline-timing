@@ -131,7 +131,8 @@ a {
 }
 
 /* Buttons and choices */
-button {
+button,
+.button {
   font: 700 1.2rem/1.2 var(--title);
   color: var(--ink);
   background: var(--sheet);
@@ -139,8 +140,10 @@ button {
   border-radius: 0;
   padding: 11px 20px;
   cursor: pointer;
+  text-decoration: none;
 }
-button:hover {
+button:hover,
+.button:hover {
   background: var(--ink);
   color: var(--floor);
 }
@@ -782,4 +785,116 @@ img.photo {
 }
 .narrow {
   max-width: 760px;
+}
+
+/* Band room, report, share */
+.band-room {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  padding: 3vh 0;
+}
+.band-room .gap-number {
+  font-size: min(38vw, 62vh);
+}
+.band-room .finding h1 {
+  font-size: min(7vw, 13vh);
+}
+.band-room .finding > p {
+  font-size: min(2.6vw, 5vh);
+}
+.band-room .pad-line {
+  max-height: 30vh;
+}
+.band-corner {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.share {
+  flex: 1 1 320px;
+}
+.share input {
+  width: 100%;
+  font-size: 0.95rem;
+}
+.report {
+  max-width: 860px;
+  display: grid;
+  gap: 14px;
+}
+.report h1 {
+  font-size: 3rem;
+}
+.report h2 {
+  border-top: 3px solid var(--ink);
+  padding-top: 12px;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  margin: 0;
+}
+.facts dt {
+  color: var(--soft);
+}
+.facts dd {
+  margin: 0;
+  font: 700 1.6rem/1.1 var(--title);
+}
+.report-gaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 56px;
+}
+.report-gaps strong {
+  font: 700 4rem/1 var(--title);
+}
+.report-finding {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.write-here {
+  height: 2rem;
+  border-bottom: 1px solid var(--soft);
+}
+.report footer {
+  font-size: 0.85rem;
+  color: var(--soft);
+}
+@media (max-width: 860px) {
+  .band-room .gap-number {
+    font-size: 46vw;
+  }
+  .band-room .finding h1 {
+    font-size: 11vw;
+  }
+  .band-room .finding > p {
+    font-size: 1.2rem;
+  }
+}
+@media print {
+  :root {
+    background: none;
+    font-size: 12pt;
+  }
+  .top,
+  .screen-only {
+    display: none;
+  }
+  .sheet {
+    background: none;
+    padding: 0;
+  }
+  /* Printers drop background colors, so the tag needs an outline to survive on paper. */
+  .simulated {
+    background: none;
+    color: #000;
+    border: 2pt solid #000;
+  }
 }
