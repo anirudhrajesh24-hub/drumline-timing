@@ -6,12 +6,11 @@ export function Headline({ gap, said, children }: { gap: number | null; said: Sa
   return (
     <section className="headline">
       <div className="gap">
-        <p className="gap-name">Section gap</p>
         <p className="gap-number">
           {gap === null ? '--' : Math.round(gap)}
           <span>ms</span>
         </p>
-        <p className="gap-meaning">First pad to last pad on a typical note</p>
+        <p className="gap-meaning">Section gap, first pad to last</p>
       </div>
       <div className="finding">
         <h1>{said.headline}</h1>

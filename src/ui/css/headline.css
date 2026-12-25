@@ -2,33 +2,43 @@
 .headline {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 10px clamp(24px, 5vw, 80px);
-  align-items: center;
-  padding: 4px 0 14px;
-}
-.gap-name,
-.gap-meaning {
-  font-weight: 700;
-}
-.gap-meaning {
-  font-weight: 500;
-  color: var(--soft);
-  font-size: 0.9rem;
+  gap: 8px clamp(24px, 4vw, 56px);
+  align-items: start;
+  padding: 2px 0 20px;
 }
 .gap-number {
-  font: 700 clamp(7rem, 17vw, 14rem) / 0.82 var(--title);
-  letter-spacing: -0.02em;
+  font-size: clamp(5.5rem, 11vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 .gap-number span {
   font-size: 0.3em;
+  font-weight: 400;
   letter-spacing: 0;
-  margin-left: 0.15em;
+  margin-left: 0.2em;
+}
+.gap-meaning {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.finding {
+  padding-top: 14px;
 }
 .finding h1 {
-  font-size: clamp(2.1rem, 4.4vw, 4rem);
+  font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+  max-width: 20em;
+  text-wrap: balance;
 }
 .finding > p {
-  margin-top: 10px;
-  font-size: 1.15rem;
-  max-width: 34em;
+  margin-top: 6px;
+  max-width: 36em;
+}
+@media (max-width: 760px) {
+  .headline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .finding {
+    padding-top: 0;
+  }
 }
