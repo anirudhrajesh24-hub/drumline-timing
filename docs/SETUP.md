@@ -34,6 +34,7 @@ Open http://localhost:5173. To use breakpoints, press F5 in VS Code while the de
 | `npm run lint`      | Code rules, then formatting           |
 | `npm run typecheck` | TypeScript in strict mode             |
 | `npm test`          | Unit tests                            |
+| `npm run e2e`       | Clicks through the site in Chrome     |
 | `npm run build`     | Builds the real site into `dist`      |
 | `npm run format`    | Fixes formatting                      |
 | `npm run preview`   | Serves the built site on your machine |
