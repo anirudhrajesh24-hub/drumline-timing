@@ -1,4 +1,6 @@
 import type { Note } from '../notes/group.ts'
+import { seeded } from '../sim/sim.ts'
+import { SETTINGS as S } from '../settings.ts'
 
 export const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length
 export function median(a: number[]): number {
@@ -23,4 +25,23 @@ export function noteOffsets(note: Note): (number | null)[] {
     const others = note.times.filter((x, j) => x !== null && j !== i) as number[]
     return t === null || others.length < 2 ? null : t - median(others)
   })
+}
+
+/**
+ * Resample whole blocks of neighbouring notes, because mistakes come in streaks.
+ * Blocks wrap around the end so every note is equally likely to be picked.
+ */
+export function blockBootstrap<T>(data: T[], stat: (d: T[]) => number): number[] {
+  const rand = seeded(S.seed)
+  const n = data.length
+  const out: number[] = []
+  for (let r = 0; r < S.resamples; r++) {
+    const pick: T[] = []
+    while (pick.length < n) {
+      const start = Math.floor(rand() * n)
+      for (let k = 0; k < S.blockNotes && pick.length < n; k++) pick.push(data[(start + k) % n]!)
+    }
+    out.push(stat(pick))
+  }
+  return out.sort((a, b) => a - b)
 }
