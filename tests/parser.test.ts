@@ -17,4 +17,13 @@ describe('serial', () => {
     expect(p.parse('  ')).toBeNull()
     expect(p.badLines).toBe(0)
   })
+  it('survives bad lines, status lines and the clock wrap', () => {
+    const p = createParser()
+    const got = ['# ready', '1,4294967000,500', 'junk', '9,5,5', '2,704,500', '1,300,480'].map((l) =>
+      p.parse(l),
+    )
+    expect(p.badLines).toBe(2)
+    expect(got[4]!.timeMs - got[1]!.timeMs).toBeCloseTo(1, 6)
+    expect(got[5]!.timeMs - got[1]!.timeMs).toBeCloseTo(0.596, 6) // arrived out of order
+  })
 })
