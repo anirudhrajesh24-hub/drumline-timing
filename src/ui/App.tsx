@@ -1,9 +1,12 @@
-import type { ComponentType } from 'react'
+import { useEffect, useRef, type ComponentType } from 'react'
 import { useApp } from '../app-state.ts'
 import { SITE_NAME } from '../my-line.ts'
 import { useRoute } from './route.ts'
 import { Compare } from './screens/Compare.tsx'
 import { Connect } from './screens/Connect.tsx'
+import { EarTest } from './screens/EarTest.tsx'
+import { HardwareTests } from './screens/HardwareTests.tsx'
+import { HowItWorks } from './screens/HowItWorks.tsx'
 import { Record } from './screens/Record.tsx'
 import { Results } from './screens/Results.tsx'
 import { Season } from './screens/Season.tsx'
@@ -14,6 +17,9 @@ const SCREENS: { path: string; name: string; Screen: ComponentType }[] = [
   { path: 'results', name: 'Results', Screen: Results },
   { path: 'season', name: 'Season', Screen: Season },
   { path: 'compare', name: 'Compare', Screen: Compare },
+  { path: 'tests', name: 'Hardware tests', Screen: HardwareTests },
+  { path: 'ear', name: 'Ear test', Screen: EarTest },
+  { path: 'how', name: 'How it works', Screen: HowItWorks },
 ]
 
 export function App() {
@@ -21,13 +27,20 @@ export function App() {
   const { problem } = useApp()
   // An unknown address opens Results, because that's where a first visit should land.
   const current = SCREENS.find((s) => s.path === route) ?? SCREENS.find((s) => s.path === 'results')!
+  // The tabs scroll sideways on a phone, so keep the current one in view.
+  const nav = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const tab = nav.current?.querySelector<HTMLElement>('[aria-current]')
+    if (tab) nav.current!.scrollLeft = tab.offsetLeft - nav.current!.offsetLeft - 40
+  }, [current])
+
   return (
     <>
       <header className="top">
         <a className="site" href="#/results">
           {SITE_NAME}
         </a>
-        <nav aria-label="Screens">
+        <nav ref={nav} aria-label="Screens">
           {SCREENS.map((s) => (
             <a key={s.path} href={`#/${s.path}`} aria-current={s === current ? 'page' : undefined}>
               {s.name}

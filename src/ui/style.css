@@ -1,5 +1,6 @@
 /* Sizes are large on purpose: this gets read from six feet away in a band room. */
 :root {
+  --faint: color-mix(in srgb, var(--soft) 30%, transparent); /* gridlines, in both modes */
   --title: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font:
     500 clamp(17px, 0.5vw + 14px, 22px) / 1.4 'Barlow',
@@ -300,7 +301,7 @@ button:disabled {
   font-weight: 700;
 }
 .grid {
-  stroke: var(--boards);
+  stroke: var(--faint);
 }
 .zero {
   stroke: var(--soft);
@@ -326,8 +327,7 @@ button:disabled {
   fill: transparent;
 }
 .bar.active .slot {
-  fill: var(--boards);
-  opacity: 0.55;
+  fill: var(--faint);
 }
 .bar:focus-visible .slot {
   stroke: var(--ink);
@@ -371,7 +371,7 @@ th,
 td {
   text-align: right;
   padding: 7px 22px 7px 0;
-  border-bottom: 1px solid var(--boards);
+  border-bottom: 1px solid var(--faint);
 }
 th:first-child {
   text-align: left;
@@ -605,8 +605,8 @@ select {
   grid-template-columns: minmax(0, 1fr);
 }
 .band {
-  fill: var(--boards);
-  opacity: 0.45;
+  fill: var(--faint);
+  opacity: 0.6;
 }
 .line {
   fill: none;
@@ -635,4 +635,151 @@ select {
 }
 .stack > .field {
   justify-self: start;
+}
+
+/* Connect, tests, ear test */
+.with-drawing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px 40px;
+  align-items: center;
+  width: 100%;
+}
+.hub {
+  width: 100%;
+  max-height: 300px;
+}
+.hub .wire,
+.hub .cable {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.hub .cable {
+  stroke-width: 6;
+}
+.hub.live .wire,
+.hub.live .cable {
+  stroke: var(--accent);
+}
+.hub .base {
+  fill: var(--wood);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.hub .rubber,
+.hub .chip,
+.hub .port {
+  fill: var(--rubber);
+}
+.hub .chip,
+.hub .port {
+  stroke: var(--soft);
+}
+.hub .number {
+  fill: var(--chalk);
+  font: 700 22px var(--title);
+  text-anchor: middle;
+}
+.hub .board,
+.hub .laptop {
+  fill: var(--floor);
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.hub .pins {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.hub .word {
+  fill: var(--ink);
+  font: 700 17px var(--title);
+}
+.hub .wave {
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+.steps,
+.limits {
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: 1.15rem;
+}
+.steps li,
+.limits li {
+  padding: 3px 0;
+}
+.sheet h2 {
+  font-size: 1.8rem;
+}
+.sheet .chart h2 {
+  font-size: 1.6rem;
+}
+.result {
+  margin-top: 20px;
+}
+.verdict {
+  font: 700 2.6rem/1.1 var(--title);
+}
+.history {
+  margin-top: 16px;
+}
+.history td {
+  text-align: left;
+}
+.column {
+  fill: var(--mark);
+}
+.scores {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+}
+.scores button {
+  font-size: 2.2rem;
+  padding: 16px 0;
+}
+.scores-ends {
+  font-weight: 700;
+  margin-top: -18px;
+}
+.term {
+  display: grid;
+  grid-template-columns: 12em minmax(0, 1fr);
+  gap: 6px 30px;
+}
+.term h3 {
+  font-size: 1.35rem;
+}
+.term p,
+.limits {
+  max-width: 42em;
+}
+.blank {
+  border: 3px dashed var(--soft);
+  padding: 22px;
+  color: var(--soft);
+  font-weight: 700;
+}
+.blank.photo {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+}
+img.photo {
+  width: 100%;
+}
+@media (max-width: 860px) {
+  .with-drawing,
+  .term {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scores {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.narrow {
+  max-width: 760px;
 }
