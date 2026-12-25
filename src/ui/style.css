@@ -1,0 +1,413 @@
+/* Sizes are large on purpose: this gets read from six feet away in a band room. */
+:root {
+  --title: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font:
+    500 clamp(17px, 0.5vw + 14px, 22px) / 1.4 'Barlow',
+    sans-serif;
+  color: var(--ink);
+  background: var(--floor) var(--boards-tile);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+#root {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 2.5vw, 44px) 60px;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--title);
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Header: one painted court line, with the current screen standing on it. */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 28px;
+  padding-top: 14px;
+  border-bottom: 6px solid var(--ink);
+}
+.site {
+  font: 700 1.7rem/1.2 var(--title);
+  text-decoration: none;
+  margin-right: auto;
+  padding-bottom: 6px;
+}
+.top nav {
+  display: flex;
+  overflow-x: auto;
+}
+.top nav a {
+  padding: 8px 13px;
+  font: 700 1.15rem/1.3 var(--title);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.top nav a[aria-current] {
+  background: var(--ink);
+  color: var(--floor);
+}
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  min-height: 48px;
+  font-weight: 700;
+}
+/* Looks like tape on the floor, and says it in words, so nobody mistakes a made-up rep for a real one. */
+.simulated {
+  background: var(--accent);
+  color: var(--onAccent);
+  padding: 2px 14px;
+  font: 700 1.1rem/1.4 var(--title);
+}
+
+/* The number, then the one thing to fix. */
+.headline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px clamp(24px, 5vw, 80px);
+  align-items: center;
+  padding: 4px 0 14px;
+}
+.gap-name,
+.gap-meaning {
+  font-weight: 700;
+}
+.gap-meaning {
+  font-weight: 500;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.gap-number {
+  font: 700 clamp(7rem, 17vw, 14rem) / 0.82 var(--title);
+  letter-spacing: -0.02em;
+}
+.gap-number span {
+  font-size: 0.3em;
+  letter-spacing: 0;
+  margin-left: 0.15em;
+}
+.finding h1 {
+  font-size: clamp(2.1rem, 4.4vw, 4rem);
+}
+.finding > p {
+  margin-top: 10px;
+  font-size: 1.15rem;
+  max-width: 34em;
+}
+
+/* Buttons and choices */
+button {
+  font: 700 1.2rem/1.2 var(--title);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  padding: 11px 20px;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--ink);
+  color: var(--floor);
+}
+button.primary {
+  background: var(--ink);
+  color: var(--floor);
+  min-width: 9.5em;
+}
+button.primary:hover {
+  background: var(--sheet);
+  color: var(--ink);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.choices legend {
+  float: left;
+  margin-right: 12px;
+  font-weight: 700;
+}
+.choices label {
+  position: relative;
+  cursor: pointer;
+}
+.choices input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choices span {
+  display: block;
+  padding: 9px 15px;
+  border: 3px solid var(--ink);
+  margin-right: -3px;
+  font: 700 1.1rem/1.2 var(--title);
+  background: var(--sheet);
+}
+.choices input:checked + span {
+  background: var(--ink);
+  color: var(--floor);
+}
+.choices input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Pads on the floor */
+.floor {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding-bottom: 26px;
+}
+.pad-line {
+  width: 100%;
+  max-height: 200px;
+}
+.pad-line .base {
+  fill: var(--wood);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.pad-line .grain {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  opacity: 0.45;
+}
+.pad-line .rubber {
+  fill: var(--rubber);
+}
+.pad-line .struck {
+  fill: var(--accent);
+  opacity: 0;
+}
+.pad-line .ring {
+  fill: none;
+  stroke: var(--wood);
+  stroke-width: 1.5;
+}
+.pad-line .number {
+  font: 700 32px var(--title);
+  text-anchor: middle;
+  fill: var(--chalk);
+}
+.pad-line .spark {
+  stroke: var(--ink);
+  stroke-width: 5;
+  opacity: 0;
+}
+.pad-line .lit .struck,
+.pad-line .lit .spark {
+  opacity: 1;
+}
+.pad-line .lit .number {
+  fill: var(--onAccent);
+}
+.pad-line .tape {
+  fill: var(--accent);
+}
+.pad-line .tape-word {
+  font: 700 21px var(--title);
+  text-anchor: middle;
+  fill: var(--onAccent);
+}
+
+/* Charts */
+.sheet {
+  background: var(--sheet);
+  padding: clamp(14px, 2vw, 30px);
+}
+.two-up {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 28px clamp(24px, 3.5vw, 56px);
+}
+.two-up > .numbers {
+  grid-column: 1 / -1;
+}
+.chart h2 {
+  font-size: 1.6rem;
+}
+.readout {
+  min-height: 1.5em;
+  color: var(--soft);
+}
+.key {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+.chart svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.chart text {
+  fill: var(--soft);
+  font-size: 15px;
+}
+.chart .row-name,
+.chart .row-value,
+.chart .note-label {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+.grid {
+  stroke: var(--boards);
+}
+.zero {
+  stroke: var(--soft);
+  stroke-width: 1.5;
+}
+.middle {
+  stroke: var(--soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+.bar {
+  cursor: pointer;
+  outline: none;
+}
+.bar path {
+  fill: var(--mark);
+}
+.bar.loud path {
+  fill: var(--accent);
+}
+.bar .slot {
+  fill: transparent;
+}
+.bar.active .slot {
+  fill: var(--boards);
+  opacity: 0.55;
+}
+.bar:focus-visible .slot {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.bar .miss {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: none;
+}
+.pad-row circle {
+  fill: var(--mark);
+  opacity: 0.5;
+}
+.pad-row .interval {
+  stroke: var(--mark);
+  stroke-width: 4;
+}
+.pad-row .halo {
+  stroke: var(--sheet);
+  stroke-width: 8;
+}
+.pad-row.loud circle {
+  fill: var(--accent);
+}
+.pad-row.loud .interval {
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+
+.numbers summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 6px 0;
+}
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: right;
+  padding: 7px 22px 7px 0;
+  border-bottom: 1px solid var(--boards);
+}
+th:first-child {
+  text-align: left;
+}
+
+@media (max-width: 860px) {
+  .headline,
+  .two-up {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .top {
+    border-bottom-width: 4px;
+  }
+  .top nav {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pad-line .struck,
+  .pad-line .spark {
+    transition: opacity 0.12s;
+  }
+  /* On is instant and only the fade out is eased, so the light never lags the stick. */
+  .pad-line .lit .struck,
+  .pad-line .lit .spark {
+    transition: none;
+  }
+}
+@media (min-width: 1100px) {
+  .floor {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 40px;
+  }
+  .floor .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
