@@ -27,4 +27,8 @@ describe('simulator', () => {
     expect(fading.filter(early)).toEqual(plain.filter(early))
     expect(fading.filter((h) => !early(h))).not.toEqual(plain.filter((h) => !early(h)))
   })
+  it('drops about the right share of hits', () => {
+    expect(simulate({ notes: 1000, missChance: 0.03 }).length / 5000).toBeCloseTo(0.97, 1)
+    expect(simulate(PRESETS.missed).length).toBeLessThan(160)
+  })
 })

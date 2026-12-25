@@ -20,6 +20,7 @@ export interface SimOptions {
   offsets: number[] // steady early (-) or late (+) per pad, in ms
   fadeFrom: number | null // note number where the rep starts to fall apart
   fadePerNote: number // extra messiness added on each note after that
+  missChance: number
   seed: number
 }
 export const DEFAULTS: SimOptions = {
@@ -31,12 +32,14 @@ export const DEFAULTS: SimOptions = {
   offsets: [],
   fadeFrom: null,
   fadePerNote: 1.1,
+  missChance: 0,
   seed: 1,
 }
-export const PRESETS: Record<'clean' | 'pad4Early' | 'fallsApart', Partial<SimOptions>> = {
+export const PRESETS: Record<'clean' | 'pad4Early' | 'fallsApart' | 'missed', Partial<SimOptions>> = {
   clean: {},
   pad4Early: { offsets: [0, 0, 0, -18, 0] },
   fallsApart: { fadeFrom: 21 },
+  missed: { missChance: 0.03 },
 }
 
 export function simulate(options: Partial<SimOptions> = {}): Hit[] {
@@ -49,8 +52,9 @@ export function simulate(options: Partial<SimOptions> = {}): Hit[] {
     const late = o.fadeFrom === null ? 0 : Math.max(0, n + 1 - o.fadeFrom)
     for (let p = 0; p < o.pads; p++) {
       const wobble = normal() * (o.sdMs + late * o.fadePerNote)
+      const lost = rand() < o.missChance
       const peak = 300 + Math.floor(rand() * 400)
-      hits.push({ pad: p + 1, timeMs: 1000 + n * spacing + (o.offsets[p] ?? 0) + wobble, peak })
+      if (!lost) hits.push({ pad: p + 1, timeMs: 1000 + n * spacing + (o.offsets[p] ?? 0) + wobble, peak })
     }
   }
   return hits.sort((a, b) => a.timeMs - b.timeMs)
