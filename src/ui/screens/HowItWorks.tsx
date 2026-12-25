@@ -22,7 +22,7 @@ export function HowItWorks() {
           <p className="lead">
             A sensor sits under each pad. They all run to one Arduino, so every hit gets its time from the
             same clock. This page turns those times into notes, then measures the line against itself. There’s
-            no click track to be early or late to. There’s only each other.
+            no click track, so early and late always mean compared with the rest of the line.
           </p>
           <HubDrawing live={false} />
         </div>
@@ -51,8 +51,8 @@ export function HowItWorks() {
         </Term>
         <Term name="Steadiness">
           <p>
-            How much a pad’s early or late moves around. A pad can be very steady and still always early.
-            That’s good news, because it’s one habit to fix.
+            How much a pad’s early or late moves around. A pad can be very steady and still always early. Then
+            there’s only one habit to fix.
           </p>
         </Term>
         <Term name="Intervals">
