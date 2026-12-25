@@ -137,3 +137,12 @@ export function analyzeRep(g: Grouped) {
   else finding = { kind: 'clear', text: 'No single problem stands out.' }
   return { sectionGap: gaps.length ? median(gaps) : null, gaps, pads: results, late, finding }
 }
+
+/** A habit is the same pad, same direction, at least 5 ms, several reps in a row. averages: newest last. */
+export function isHabit(averages: number[]): boolean {
+  const last = averages.slice(-S.habitReps)
+  return (
+    last.length === S.habitReps &&
+    (last.every((x) => x <= -S.nameGapMs) || last.every((x) => x >= S.nameGapMs))
+  )
+}
