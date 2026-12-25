@@ -13,6 +13,7 @@ export function createParser() {
     },
     parse(line: string): Hit | null {
       const s = line.trim()
+      if (s === '' || s.startsWith('#')) return null // status line, not a hit
       const m = /^([1-6]),(\d{1,10}),(\d{1,4})$/.exec(s)
       const raw = m ? Number(m[2]) : NaN
       if (!m || Number(m[3]) > 1023) {

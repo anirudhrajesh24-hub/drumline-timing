@@ -11,4 +11,10 @@ describe('serial', () => {
       expect(p.parse(line)).toBeNull()
     expect(p.badLines).toBe(5)
   })
+  it('skips status lines without counting them as bad', () => {
+    const p = createParser()
+    expect(p.parse('# ready pads=5')).toBeNull()
+    expect(p.parse('  ')).toBeNull()
+    expect(p.badLines).toBe(0)
+  })
 })
